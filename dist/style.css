@@ -492,3 +492,10 @@
 .promo-input button{min-width:88px;border:0;border-radius:13px;background:#242522;color:#fff;padding:0 13px;font-size:9px;font-weight:750}
 .tip-summary[hidden]{display:none!important}
 @media(max-width:360px){.payment-card{min-width:140px;flex-basis:140px}.promo-input button{min-width:78px;padding-inline:10px}.tip-choice span{min-width:76px}}
+
+
+/* Official SBP brand mark stays multicolor and is never recolored by the selected state. */
+.payment-card>span.payment-brand-logo{background:#fff;border:1px solid #eceee8;overflow:hidden}
+.payment-card>span.payment-brand-logo img{display:block;width:27px;height:27px;object-fit:contain}
+.payment-card:has(input:checked)>span.payment-brand-logo{background:#fff;color:initial}
+.checkout-option-head>span svg{width:16px;height:16px;stroke-width:1.8}
