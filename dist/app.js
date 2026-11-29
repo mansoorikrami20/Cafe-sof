@@ -65,9 +65,9 @@ function promoCodeMarkup(){
 }
 
 const paymentMethodMeta={
-  card:{label:'Сохранённой картой',icon:'card'},
-  terminal:{label:'Картой через терминал',icon:'card'},
-  sbp:{label:'Через СБП',brandLogo:'https://upload.wikimedia.org/wikipedia/commons/b/bc/Faster_Payment_System_Russia_logo.svg'},
+  card:{label:'Онлайн-картой',icon:'card'},
+  terminal:{label:'Терминалом',icon:'card'},
+  sbp:{label:'СБП',brandLogo:'https://upload.wikimedia.org/wikipedia/commons/b/bc/Faster_Payment_System_Russia_logo.svg'},
   cash:{label:'Наличными',icon:'cash'}
 };
 function paymentMethodsMarkup(mode=state.fulfillment){
@@ -77,9 +77,9 @@ function paymentMethodsMarkup(mode=state.fulfillment){
   const visible=methods;
   if(!visible.length)return '';
   const descriptions={
-    'За столом':{cash:'Оплата официанту',terminal:'Принесём терминал',card:'Оплата онлайн',sbp:'Оплата онлайн'},
-    'Самовывоз':{cash:'При получении',terminal:'При получении',card:'Оплата онлайн',sbp:'Оплата онлайн'},
-    'Доставка':{cash:'При получении',card:'Оплата онлайн',sbp:'Оплата онлайн'}
+    'За столом':{cash:'Официанту',terminal:'Принесём к столу',card:'Сохранённая карта',sbp:'Оплата онлайн'},
+    'Самовывоз':{cash:'При получении',terminal:'При получении',card:'Сохранённая карта',sbp:'Оплата онлайн'},
+    'Доставка':{cash:'Курьеру',card:'Сохранённая карта',sbp:'Оплата онлайн'}
   };
   return `<div class="panel checkout-payment"><div class="section-heading"><span>3</span><div><h2>Способ оплаты</h2><p>Листайте вправо, чтобы увидеть все</p></div></div><div class="payment-carousel"><div class="payment-grid">${visible.map((id,index)=>{const method=paymentMethodMeta[id],hint=descriptions[mode]?.[id]||'';return `<label class="payment-card ${index===0?'selected':''}"><input type="radio" name="payment" value="${id}" ${index===0?'checked':''}><span class="payment-method-icon${method.brandLogo?' payment-brand-logo':''}">${method.brandLogo?`<img src="${method.brandLogo}" alt="" aria-hidden="true">`:svg(method.icon)}</span><span class="payment-copy"><strong>${method.label}</strong>${hint?`<small>${hint}</small>`:''}</span></label>`}).join('')}</div></div></div>`;
 }
