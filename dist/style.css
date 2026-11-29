@@ -486,6 +486,14 @@
 .tip-choice input{position:absolute;opacity:0;pointer-events:none}
 .tip-choice span{min-width:82px;height:40px;display:grid;place-items:center;padding:0 14px;border:1px solid #e1e3dc;border-radius:13px;background:#fafbf8;color:#4b4d48;font-size:9px;font-weight:700;white-space:nowrap}
 .tip-choice input:checked+span{border-color:var(--orange);background:#fff5f0;color:#cf5c34;box-shadow:0 0 0 2px rgba(255,120,73,.08)}
+.tip-custom{flex:0 0 130px;height:40px;display:flex;align-items:center;gap:4px;padding:0 12px;border:1px solid #e1e3dc;border-radius:13px;background:#fafbf8;color:#4b4d48;scroll-snap-align:start}
+.tip-custom input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:9px;font-weight:700;padding:0}
+.tip-custom input::placeholder{color:#777973;opacity:1}
+.tip-custom span{flex:0 0 auto;color:#8f918b;font-size:10px;font-weight:800}
+.tip-custom:focus-within,.tip-custom.selected{border-color:var(--orange);background:#fff5f0;box-shadow:0 0 0 2px rgba(255,120,73,.08)}
+.tip-custom:focus-within span,.tip-custom.selected span{color:#cf5c34}
+.tip-custom input::-webkit-outer-spin-button,.tip-custom input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.tip-custom input[type=number]{-moz-appearance:textfield}
 .promo-input{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:14px}
 .promo-input input{width:100%;min-width:0;height:44px;border:1px solid #e1e3dc;border-radius:13px;background:#fafbf8;padding:0 13px;font-size:10px;outline:0}
 .promo-input input:focus{border-color:#ff9b77;box-shadow:0 0 0 3px rgba(255,120,73,.1)}
