@@ -507,3 +507,35 @@
 .payment-card>.payment-method-icon.payment-brand-logo img{display:block;width:27px;height:27px;object-fit:contain}
 .payment-card:has(input:checked)>.payment-method-icon.payment-brand-logo{background:#fff;color:initial}
 .checkout-option-head>span svg{width:16px;height:16px;stroke-width:1.8}
+
+
+/* Payment status flow */
+.app:has(.payment-stage) .bottom-nav,.app:has(.payment-result) .bottom-nav,.app:has(.receipt-success) .bottom-nav{display:none}
+.payment-stage,.payment-result{min-height:calc(100dvh - 120px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 4px 44px;text-align:center}
+.payment-back{align-self:flex-start;margin-bottom:26px}
+.payment-provider-mark{width:68px;height:68px;display:grid;place-items:center;border-radius:23px;background:#20211f;color:#fff;box-shadow:0 12px 30px rgba(32,33,31,.18)}
+.payment-provider-mark svg{width:29px;height:29px;stroke-width:1.8}
+.payment-provider-mark.sbp{background:#fff;border:1px solid #eceee8}
+.payment-provider-mark.sbp img{width:44px;height:44px;object-fit:contain}
+.payment-stage>small,.payment-result>small{margin-top:18px;color:var(--orange);font-size:8px;font-weight:800;letter-spacing:1.5px}
+.payment-stage h1,.payment-result h1{margin:8px 0 0;font-size:25px;line-height:1.2;letter-spacing:-.8px}
+.payment-stage>p,.payment-result>p{max-width:310px;margin:10px auto 0;color:#92938d;font-size:10px;line-height:1.65}
+.payment-card-preview{width:min(100%,310px);height:134px;margin:24px 0 17px;padding:22px;border-radius:23px;background:linear-gradient(145deg,#292a27,#111210);color:#fff;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;text-align:left;box-shadow:0 17px 35px rgba(32,33,31,.18)}
+.payment-card-preview span{font-size:16px;font-weight:750;letter-spacing:1.5px}
+.payment-card-preview small{margin-top:8px;color:#b9bab5;font-size:7px;letter-spacing:1.3px}
+.payment-qr{width:148px;height:148px;margin:24px 0 17px;padding:13px;border:10px solid #fff;border-radius:20px;background:repeating-conic-gradient(#20211f 0 25%,transparent 0 50%) 0 0/18px 18px;box-shadow:0 10px 30px rgba(32,33,31,.12),0 0 0 1px #eceee8;position:relative;overflow:hidden}
+.payment-qr:after{content:'СБП';position:absolute;inset:49px 36px;display:grid;place-items:center;border-radius:10px;background:#fff;color:#20211f;font-size:10px;font-weight:900;box-shadow:0 0 0 5px #fff}
+.payment-amount{width:min(100%,310px);display:flex;align-items:center;justify-content:space-between;margin:0 0 13px;padding:14px 2px;border-bottom:1px solid #e6e7e2}
+.payment-amount span{color:#8d8f88;font-size:10px}
+.payment-amount strong{font-size:20px;letter-spacing:-.5px}
+.payment-confirm{width:min(100%,310px);min-height:50px;margin-top:2px}
+.payment-cancel{margin-top:13px;padding:8px 14px;background:transparent;color:#858680;font-size:9px;font-weight:700}
+.payment-prototype-note{font-size:8px!important;color:#b0b1ac!important;margin-top:17px!important}
+.payment-result>span{width:72px;height:72px;display:grid;place-items:center;border-radius:24px;background:#fff0eb;color:var(--orange)}
+.payment-result>span svg{width:31px;height:31px;stroke-width:2}
+.payment-result .primary{width:min(100%,310px);margin-top:25px}
+.receipt-paid.awaiting{background:#f5f1e9}
+.receipt-paid.awaiting>span{background:#2f302d;color:#fff}
+.receipt-awaiting-note{margin:13px 0 0;padding:10px;border:1px dashed #cfc7ba;border-radius:10px;color:#6e685f;text-align:center;font-size:8px;font-weight:800;letter-spacing:.08em}
+.receipt-success.is-awaiting .success-check{background:#2f302d}
+@media(max-width:360px){.payment-stage h1,.payment-result h1{font-size:22px}.payment-card-preview{height:124px}.payment-qr{width:136px;height:136px}}
