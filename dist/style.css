@@ -679,3 +679,140 @@
   color:#fff;
   font-size:17px;
 }
+
+/* Restaurant branding: these tokens are filled from the owner's admin settings. */
+:root{
+  --brand:#ff7849;
+  --brand-contrast:#fff;
+  --brand-soft:color-mix(in srgb,var(--brand) 10%,white);
+  --brand-soft-strong:color-mix(in srgb,var(--brand) 18%,white);
+  --brand-border:color-mix(in srgb,var(--brand) 48%,white);
+  --brand-deep:color-mix(in srgb,var(--brand) 78%,black);
+  --orange:var(--brand);
+}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
+.address-map:focus-visible,.glisse-favorite-host:focus-within{
+  outline-color:var(--brand-border);
+}
+.profile-icon,.success .icon-box,.section-heading>span,.branch-distance b,
+.auto-branch-check,.auto-branch-card>b,.saved-data-icon,.saved-data-card>button,
+.payment-result>span,.cart-recommendation-head>span{
+  background:var(--brand-soft);
+  color:var(--brand);
+}
+.fulfillment-card.selected,.fulfillment-card:has(input:checked),
+.payment-card:has(input:checked),.address-type-grid input:checked+span,
+.tip-choice input:checked+span,.tip-custom:focus-within,.tip-custom.selected{
+  border-color:var(--brand-border);
+  background:var(--brand-soft);
+}
+.input-shell:focus-within,.promo-input input:focus{
+  border-color:var(--brand-border);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 10%,transparent);
+}
+.checkout-steps .active em{
+  background:var(--brand);
+  color:var(--brand-contrast);
+  box-shadow:0 5px 14px color-mix(in srgb,var(--brand) 28%,transparent);
+}
+.bottom-nav button.active,.cart-floating .round,.fulfillment-card.selected .fulfillment-icon,
+.fulfillment-card:has(input:checked) .fulfillment-icon,.fulfillment-card.selected .choice-check,
+.fulfillment-card:has(input:checked) .choice-check,.payment-card:has(input:checked)>.payment-method-icon,
+.map-pin b,.branch-pin.active,.prototype-branch-card.active .prototype-branch-icon,
+.auto-branch-card>span,.leave-at-door input:checked+span{
+  background:var(--brand);
+  color:var(--brand-contrast);
+}
+.sof-banner-slide.tone-orange{
+  background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 27%,white),color-mix(in srgb,var(--brand) 82%,white));
+}
+.tone-charcoal .sof-banner-cta,.sof-banner-slide.tone-charcoal .sof-banner-copy strong,
+.printer-top i{background:var(--brand);color:var(--brand-contrast)}
+.tip-choice input:checked+span,.tip-custom:focus-within span,.tip-custom.selected span,
+.cart-recommendation-card small{color:var(--brand-deep)}
+.address-pulse,.printer-top i{
+  box-shadow:0 0 0 5px color-mix(in srgb,var(--brand) 13%,transparent);
+}
+.branch-pin.active{
+  box-shadow:0 8px 18px color-mix(in srgb,var(--brand) 34%,transparent);
+}
+.glisse-favorite-host .heart.on svg{
+  filter:drop-shadow(0 2px 5px color-mix(in srgb,var(--brand) 28%,transparent));
+}
+.brand.has-logo{display:inline-flex;align-items:flex-start;flex-direction:column;gap:8px;letter-spacing:0}
+.brand-logo-image{display:block;max-width:170px;max-height:68px;object-fit:contain;object-position:left center}
+.brand.has-logo span{margin-top:0;font-size:9px;letter-spacing:2px}
+.mobile-brand-logo{
+  width:100%;
+  height:44px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:-11px 0 15px;
+}
+.mobile-brand-logo[hidden]{display:none}
+.mobile-brand-logo img{display:block;max-width:112px;max-height:44px;object-fit:contain}
+@media(min-width:850px){.mobile-brand-logo{display:none}}
+
+/* Add-to-home tutorial: platform-aware PWA install sheet. */
+.install-dialog{
+  width:min(390px,calc(100% - 20px));
+  max-height:min(92dvh,760px);
+  padding:0;
+  overflow:auto;
+  border-radius:30px;
+  background:#fff;
+  box-shadow:0 28px 90px rgba(20,20,18,.28);
+}
+.install-dialog::backdrop{background:rgba(20,21,19,.56);backdrop-filter:blur(11px);-webkit-backdrop-filter:blur(11px)}
+.install-dialog[open]{animation:installSheetIn .36s cubic-bezier(.2,.8,.2,1) both}
+.install-sheet{position:relative;padding:24px 20px 16px;text-align:center}
+.install-close{
+  position:absolute;top:14px;right:14px;width:34px;height:34px;padding:0;border-radius:50%;background:#f1f2ee;color:#6d6f69;font-size:22px;line-height:1;z-index:3
+}
+.install-kicker{display:block;margin-bottom:7px;color:var(--brand);font-size:8px;font-weight:800;letter-spacing:1.6px}
+.install-sheet h2{margin:0;font-size:25px;line-height:1.18;letter-spacing:-.8px}
+.install-sheet>p{max-width:300px;margin:10px auto 0;color:#888a84;font-size:10px;line-height:1.6}
+.install-tutorial{height:286px;margin:16px 0 13px;overflow:hidden;border:1px solid #ecece7;border-radius:24px;background:linear-gradient(180deg,#f4f4f1,#eceee9);position:relative}
+.tutorial-phone{position:absolute;left:50%;top:12px;width:166px;height:264px;overflow:hidden;border:5px solid #242522;border-radius:29px;background:#f8f8f6;box-shadow:0 15px 28px rgba(32,33,31,.2);transform:translateX(-50%)}
+.tutorial-status{height:22px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;color:#242522;font-size:7px}
+.tutorial-status span{font-size:5px;letter-spacing:1px}
+.tutorial-site{height:207px;padding:7px 9px 0;background:#f8f8f6;text-align:left}
+.tutorial-site-head{display:flex;align-items:center;gap:7px}
+.tutorial-logo{width:28px;height:28px;display:grid;place-items:center;flex:0 0 28px;border-radius:9px;background:var(--brand);color:var(--brand-contrast);font-size:10px;font-weight:900;box-shadow:0 5px 12px color-mix(in srgb,var(--brand) 22%,transparent)}
+.tutorial-logo img{display:block;width:100%;height:100%;padding:3px;border-radius:inherit;background:#fff;object-fit:contain}
+.tutorial-site-head b,.tutorial-site-head small{display:block}.tutorial-site-head b{font-size:8px}.tutorial-site-head small{margin-top:2px;color:#999;font-size:5px}
+.tutorial-banner{height:56px;margin-top:8px;border-radius:10px;background:linear-gradient(135deg,var(--brand-soft-strong),var(--brand));opacity:.86}
+.tutorial-cards{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.tutorial-cards i{height:74px;border-radius:10px;background:linear-gradient(180deg,#dadbd5 0 58%,#fff 58%);box-shadow:0 3px 10px #20211f0a}
+.tutorial-toolbar{position:absolute;left:0;right:0;bottom:0;height:35px;display:flex;align-items:center;justify-content:space-around;border-top:1px solid #dedfd9;background:rgba(250,250,248,.94);color:#8c8e88;font-size:14px;backdrop-filter:blur(8px)}
+.tutorial-toolbar>span{width:23px}.tutorial-share{width:27px;height:27px;display:grid;place-items:center;border-radius:9px;color:#1f211e;animation:tutorialSharePulse 7.8s ease-in-out infinite}
+.tutorial-share svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tutorial-share-sheet{position:absolute;left:4px;right:4px;bottom:4px;height:185px;padding:8px 10px 10px;border-radius:19px;background:rgba(249,249,247,.97);box-shadow:0 -9px 25px rgba(20,20,18,.18);backdrop-filter:blur(12px);transform:translateY(106%);animation:tutorialSheet 7.8s cubic-bezier(.22,.75,.2,1) infinite;z-index:4}
+.tutorial-grabber{width:28px;height:3px;margin:0 auto 10px;border-radius:9px;background:#c5c6c0}
+.tutorial-share-row{display:flex;align-items:center;gap:8px;padding:4px 2px 10px;text-align:left;border-bottom:1px solid #e7e8e2}
+.tutorial-share-row .tutorial-logo{width:32px;height:32px;flex-basis:32px}
+.tutorial-share-row b,.tutorial-share-row small{display:block}.tutorial-share-row b{font-size:7px}.tutorial-share-row small{margin-top:2px;color:#999;font-size:5px}
+.tutorial-home-row{height:43px;display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:7px;margin-top:12px;padding:0 9px;border-radius:11px;background:#fff;text-align:left;box-shadow:0 0 0 2px transparent;animation:tutorialHighlight 7.8s ease infinite}
+.tutorial-home-row>span{width:22px;height:22px;display:grid;place-items:center;border:1px solid #cfd1ca;border-radius:6px;font-size:15px}.tutorial-home-row b{font-size:7px}.tutorial-home-row em{color:#aaa;font-style:normal;font-size:13px}
+.tutorial-home-screen{position:absolute;inset:0;display:grid;place-items:center;background:#eceee8;opacity:0;pointer-events:none;animation:tutorialHome 7.8s ease infinite;z-index:6}
+.tutorial-wallpaper{position:absolute;inset:0;background:radial-gradient(circle at 25% 18%,var(--brand-soft-strong),transparent 43%),linear-gradient(145deg,#eff0ec,#dfe1db)}
+.tutorial-app-icon{position:relative;display:grid;justify-items:center;gap:5px;animation:tutorialIcon 7.8s cubic-bezier(.2,.8,.2,1) infinite}
+.tutorial-app-icon .tutorial-logo{width:54px;height:54px;border-radius:14px;font-size:18px}.tutorial-app-icon small{font-size:7px;font-weight:700}
+.tutorial-finger{position:absolute;left:80px;bottom:18px;width:18px;height:24px;border:2px solid #fff;border-radius:12px 12px 7px 7px;background:#f2c7ae;box-shadow:0 4px 10px #0002;opacity:0;z-index:8;animation:tutorialFinger 7.8s ease-in-out infinite}
+.tutorial-finger:before{content:'';position:absolute;left:4px;top:-9px;width:7px;height:14px;border:2px solid #fff;border-bottom:0;border-radius:6px 6px 0 0;background:#f2c7ae}
+.install-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0;padding:0;list-style:none}
+.install-steps li{display:grid;justify-items:center;gap:5px;color:#7f817b;font-size:7px;line-height:1.35}.install-steps b{width:23px;height:23px;display:grid;place-items:center;border-radius:50%;background:var(--brand-soft);color:var(--brand);font-size:8px}
+.install-primary{min-height:50px;margin-top:15px;background:var(--brand);color:var(--brand-contrast);box-shadow:0 9px 22px color-mix(in srgb,var(--brand) 22%,transparent)}
+.install-later{margin-top:7px;padding:8px 14px;background:transparent;color:#8e9089;font-size:9px;font-weight:700}
+.install-tutorial.is-replaying .tutorial-phone{animation:installReplayFlash .3s ease}
+@keyframes installSheetIn{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes tutorialSharePulse{0%,9%,100%{background:transparent;transform:scale(1)}12%,18%{background:var(--brand-soft-strong);color:var(--brand);transform:scale(1.14)}22%{transform:scale(1)}}
+@keyframes tutorialSheet{0%,18%,72%,100%{transform:translateY(106%)}25%,65%{transform:translateY(0)}}
+@keyframes tutorialHighlight{0%,34%,100%{box-shadow:0 0 0 2px transparent;background:#fff}40%,58%{box-shadow:0 0 0 2px var(--brand);background:var(--brand-soft)}}
+@keyframes tutorialHome{0%,66%{opacity:0}73%,92%{opacity:1}100%{opacity:0}}
+@keyframes tutorialIcon{0%,70%{opacity:0;transform:scale(.55)}77%,94%{opacity:1;transform:scale(1)}100%{opacity:0}}
+@keyframes tutorialFinger{0%,7%,23%,31%,44%,61%,100%{opacity:0}10%,18%{opacity:1;transform:translate(0,0)}25%,29%{opacity:1;transform:translate(0,-1px)}47%,57%{left:82px;bottom:82px;opacity:1;transform:scale(.92)}}
+@keyframes installReplayFlash{50%{filter:brightness(1.06);transform:translateX(-50%) scale(.985)}}
+@media(max-width:360px){.install-sheet{padding:21px 15px 13px}.install-sheet h2{font-size:22px}.install-tutorial{height:264px}.tutorial-phone{top:10px;transform:translateX(-50%) scale(.92);transform-origin:top center}.install-steps{gap:2px}}
+@media(prefers-reduced-motion:reduce){.install-dialog[open],.tutorial-share,.tutorial-share-sheet,.tutorial-home-row,.tutorial-home-screen,.tutorial-app-icon,.tutorial-finger{animation:none}.tutorial-share-sheet{transform:translateY(0)}.tutorial-home-screen{display:none}}

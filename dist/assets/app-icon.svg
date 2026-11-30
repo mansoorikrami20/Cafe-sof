@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#20211f"/>
+  <circle cx="389" cy="123" r="46" fill="#ff7849"/>
+  <text x="256" y="299" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="142" font-weight="700" text-anchor="middle" letter-spacing="18">СОФ</text>
+  <text x="256" y="354" fill="#aaa" font-family="Arial,Helvetica,sans-serif" font-size="24" font-weight="600" text-anchor="middle" letter-spacing="12">МЕНЮ</text>
+</svg>

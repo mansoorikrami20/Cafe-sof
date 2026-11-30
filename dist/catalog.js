@@ -28,8 +28,9 @@ function updateAddressHeader(){
 }
 function applyCafeSettings(){
   updateAddressHeader();
-  if(!cafeSettings)return;
+  if(!cafeSettings){applyRestaurantBrand();return;}
   const s=cafeSettings;
+  applyRestaurantBrand(s);
   document.title=s.name+' — любимая еда рядом';
   const headline=document.querySelector('.intro span');if(headline)headline.textContent=s.tagline||'Закажите в «'+s.name+'».';
   if(state.page==='menu'){

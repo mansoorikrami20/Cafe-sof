@@ -43,6 +43,27 @@ let deliveryDetails={type:'apartment',flat:'',entrance:'',floor:'',intercom:'',l
 try{Object.assign(deliveryDetails,JSON.parse(localStorage.getItem('sof-delivery-details')||'{}'))}catch{}
 if(checkoutPreview&&!deliveryDetails.flat)Object.assign(deliveryDetails,{type:'apartment',flat:'45',entrance:'2',floor:'7',intercom:'45'});
 const money=v=>new Intl.NumberFormat('ru-RU').format(v)+' ₽';const qty=id=>state.cart[id]||0;const total=()=>allItems().reduce((s,p)=>s+p.price*qty(p.id),0);const count=()=>Object.values(state.cart).reduce((a,b)=>a+b,0);const safe=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// In production, brandColor and logoUrl come from the restaurant owner's admin settings.
+function restaurantLogoUrl(settings={}){return String(previewParams.get('logo')||settings.logoUrl||settings.brandLogoUrl||settings.appearance?.logoUrl||'')}
+function normalizeBrandColor(value){const raw=String(value||'').trim().replace(/^#/,'');if(/^[0-9a-f]{3}$/i.test(raw))return '#'+raw.split('').map(char=>char+char).join('');if(/^[0-9a-f]{6}$/i.test(raw))return '#'+raw;return ''}
+function brandContrast(color){const hex=normalizeBrandColor(color)||'#ff7849';const channels=[1,3,5].map(index=>parseInt(hex.slice(index,index+2),16)/255).map(value=>value<=.03928?value/12.92:Math.pow((value+.055)/1.055,2.4));return channels[0]*.2126+channels[1]*.7152+channels[2]*.0722>.46?'#20211f':'#ffffff'}
+function applyRestaurantBrand(settings={}){
+  const color=normalizeBrandColor(previewParams.get('brand')||settings.brandColor||settings.primaryColor||settings.appearance?.brandColor||settings.theme?.primaryColor)||'#ff7849';
+  document.documentElement.style.setProperty('--brand',color);document.documentElement.style.setProperty('--brand-contrast',brandContrast(color));
+  const themeMeta=document.querySelector('meta[name="theme-color"]');if(themeMeta)themeMeta.content=color;
+  const brand=document.querySelector('#desktopBrand');if(!brand)return;
+  const name=String(settings.name||'Соф'),logoUrl=restaurantLogoUrl(settings);brand.replaceChildren();brand.classList.toggle('has-logo',Boolean(logoUrl));brand.setAttribute('aria-label',name);
+  if(logoUrl){const image=document.createElement('img');image.className='brand-logo-image';image.src=logoUrl;image.alt='Логотип '+name;brand.append(image)}else brand.append(document.createTextNode(name.toUpperCase()));
+  const caption=document.createElement('span');caption.textContent=logoUrl?name:'ЧАЙХАНА';brand.append(caption);
+  const mobileBrand=document.querySelector('#mobileBrand');if(mobileBrand){mobileBrand.replaceChildren();mobileBrand.hidden=!logoUrl;if(logoUrl){const mobileImage=document.createElement('img');mobileImage.src=logoUrl;mobileImage.alt='Логотип '+name;mobileBrand.append(mobileImage)}}
+  const touchIcon=document.querySelector('link[rel="apple-touch-icon"]');if(touchIcon)touchIcon.href=logoUrl||'assets/app-icon-180.png';
+  const manifest=document.querySelector('link[rel="manifest"]');if(manifest)manifest.href=String(settings.manifestUrl||'manifest.webmanifest');
+  const appTitle=document.querySelector('meta[name="apple-mobile-web-app-title"]');if(appTitle)appTitle.content=name;
+  const installName=document.querySelector('#installPreviewName');if(installName)installName.textContent=name;
+  const iconName=document.querySelector('#installIconName');if(iconName)iconName.textContent=name.length>12?name.slice(0,11)+'…':name;
+  const installLogo=document.querySelector('#installPreviewLogo');if(installLogo){installLogo.replaceChildren();if(logoUrl){const image=document.createElement('img');image.src=logoUrl;image.alt='';installLogo.append(image)}else installLogo.textContent=name.slice(0,1).toUpperCase()}
+}
+applyRestaurantBrand();
 function hydrate(){document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=svg(e.dataset.icon))}function persist(){localStorage.setItem('sof-prototype',JSON.stringify({cart:state.cart,favorites:state.favorites}))}function toast(t){const e=document.querySelector('#toast');e.textContent=t;e.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>e.classList.remove('show'),2800)}
 function change(id,delta){const dish=allItems().find(d=>d.id===id);if(!dish||delta>0&&dish.available===false){toast('Позиция сейчас недоступна');return}if(delta>0&&dish.stock!=null&&qty(id)+delta>dish.stock){toast('Указанный остаток меньше выбранного количества');return}state.cart[id]=Math.max(0,qty(id)+delta);if(!qty(id))delete state.cart[id];persist();render();if(document.querySelector('#productDialog').open)showProduct(id)}
 function favorite(id){state.favorites=state.favorites.includes(id)?state.favorites.filter(x=>x!==id):[...state.favorites,id];persist();render()}
@@ -138,7 +159,7 @@ function paymentError(){
 function successReceipt(){
   const settings=typeof cafeSettings!=='undefined'&&cafeSettings?cafeSettings:{};
   const restaurantName=String(settings.name||'Соф');
-  const logoUrl=String(settings.logoUrl||'');
+  const logoUrl=restaurantLogoUrl(settings);
   const order=lastOrder||{number:String(Date.now()).slice(-6),paymentId:'card',payment:'Онлайн-картой',paid:true,paymentStatus:'paid',createdAt:new Date(),total:total()};
   const paid=order.paid===true;
   const awaitingLabel=order.paymentId==='terminal'?'КАРТОЙ ЧЕРЕЗ ТЕРМИНАЛ':'НАЛИЧНЫМИ ПРИ ПОЛУЧЕНИИ';
