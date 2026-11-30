@@ -10,7 +10,39 @@
   const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
   const primary=document.querySelector('#installPrimary');
   const tutorial=document.querySelector('#installTutorial');
+  const liveMenu=document.querySelector('#installLiveMenu');
   let deferredPrompt=null;
+  let previewCategory='Все';
+
+  const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+  const liveItems=()=>typeof visibleItems==='function'?visibleItems():[];
+  const previewBrand=()=>typeof cafeSettings!=='undefined'&&cafeSettings?cafeSettings:{};
+  const renderLiveMenu=()=>{
+    if(!liveMenu)return;
+    const settings=previewBrand(),name=String(settings.name||'Соф');
+    const logo=typeof restaurantLogoUrl==='function'?restaurantLogoUrl(settings):'';
+    const items=liveItems().filter(item=>item&&item.available!==false);
+    const categories=['Все',...new Set(items.map(item=>item.category).filter(Boolean))].slice(0,4);
+    if(!categories.includes(previewCategory))previewCategory='Все';
+    const filtered=items.filter(item=>previewCategory==='Все'||item.category===previewCategory).slice(0,2);
+    const banners=typeof getPromoBanners==='function'?getPromoBanners():[];
+    const banner=banners[0]||{title:'Любимые блюда',badge:'Открыть меню',image:'plov',actionType:'category',actionValue:'Все'};
+    const bannerAction=typeof promoAction==='function'?promoAction(banner,0):{type:'category',value:'Все'};
+    const imageFor=item=>typeof foodImage==='function'?foodImage(item):'';
+    const cartCount=typeof count==='function'?count():0;
+    const bagIcon=typeof svg==='function'?svg('bag'):'🛍';
+    liveMenu.innerHTML=`<div class="tutorial-live-head">
+      <span class="tutorial-logo">${logo?`<img src="${escapeHtml(logo)}" alt="">`:escapeHtml(name.slice(0,1).toUpperCase())}</span>
+      <span class="tutorial-live-brand"><b>${escapeHtml(name)}</b><small>Настоящее меню</small></span>
+      <button type="button" class="tutorial-live-cart" data-install-cart aria-label="Открыть корзину">${bagIcon}${cartCount?`<b>${cartCount}</b>`:''}</button>
+    </div>
+    <article class="tutorial-live-banner">
+      <img src="${escapeHtml(String(banner.imageUrl||imageFor({image:banner.image||'plov'})))}" alt="">
+      <div class="tutorial-live-banner-copy"><small>${escapeHtml(banner.eyebrow||'Предложение')}</small><strong>${escapeHtml(banner.title||'Любимые блюда')}</strong><button type="button" data-install-banner="${escapeHtml(bannerAction.type)}" data-install-target="${escapeHtml(bannerAction.value)}">${escapeHtml(banner.badge||'Смотреть')}</button></div>
+    </article>
+    <div class="tutorial-live-categories" role="tablist" aria-label="Категории мини-меню">${categories.map(category=>`<button type="button" role="tab" aria-selected="${previewCategory===category}" class="${previewCategory===category?'active':''}" data-install-category="${escapeHtml(category)}">${escapeHtml(category)}</button>`).join('')}</div>
+    <div class="tutorial-live-cards">${filtered.map(item=>`<article class="tutorial-live-card"><button type="button" data-install-product="${escapeHtml(item.id)}" aria-label="${escapeHtml(item.name)}"><img src="${escapeHtml(imageFor(item))}" alt=""></button><div class="tutorial-live-card-copy"><strong>${escapeHtml(item.name)}</strong><div class="tutorial-live-card-buy"><span>${escapeHtml(item.price)} ₽</span><button type="button" data-install-add="${escapeHtml(item.id)}" aria-label="Добавить ${escapeHtml(item.name)}">+</button></div></div></article>`).join('')||'<p class="tutorial-live-empty">В этой категории пока нет блюд</p>'}</div>`;
+  };
 
   const remember=()=>{try{localStorage.setItem('sof-install-tip-seen-v1','1')}catch{}};
   const wasSeen=()=>{try{return localStorage.getItem('sof-install-tip-seen-v1')==='1'}catch{return false}};
@@ -18,19 +50,30 @@
   const replay=()=>{tutorial.classList.remove('is-replaying');void tutorial.offsetWidth;tutorial.classList.add('is-replaying')};
   const updateMode=()=>{
     if(deferredPrompt){primary.textContent='Добавить на экран';primary.dataset.mode='native';return}
-    if(ios){primary.textContent='Хорошо, добавлю';primary.dataset.mode='ios';return}
-    primary.textContent='Понятно';primary.dataset.mode='info';
+    if(ios){primary.textContent='Показать, как добавить';primary.dataset.mode='ios';return}
+    primary.textContent='Сохранить меню на экране';primary.dataset.mode='info';
   };
-  const open=()=>{if(disabled||installed||(!force&&wasSeen())||dialog.open)return;updateMode();dialog.showModal();requestAnimationFrame(()=>primary.focus({preventScroll:true}))};
+  const open=()=>{if(disabled||installed||(!force&&wasSeen())||dialog.open)return;renderLiveMenu();updateMode();dialog.showModal();requestAnimationFrame(()=>primary.focus({preventScroll:true}))};
 
   window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredPrompt=event;updateMode()});
   window.addEventListener('appinstalled',()=>{deferredPrompt=null;remember();if(dialog.open)dialog.close();toast('Меню добавлено на главный экран')});
   document.querySelectorAll('[data-install-dismiss]').forEach(button=>button.addEventListener('click',close));
   dialog.addEventListener('cancel',event=>{event.preventDefault();close()});
+  liveMenu?.addEventListener('click',event=>{
+    event.stopPropagation();
+    const button=event.target.closest('button');if(!button)return;
+    if(button.dataset.installCategory){previewCategory=button.dataset.installCategory;renderLiveMenu();return}
+    if(button.dataset.installAdd){const item=liveItems().find(candidate=>candidate.id===button.dataset.installAdd);if(item&&typeof change==='function'){change(item.id,1);renderLiveMenu();toast('Добавлено в корзину: '+item.name)}return}
+    if(button.dataset.installProduct){const item=liveItems().find(candidate=>candidate.id===button.dataset.installProduct);if(item){previewCategory=item.category||'Все';renderLiveMenu()}return}
+    if(button.dataset.installBanner){const target=button.dataset.installTarget;if(button.dataset.installBanner==='product'){const item=liveItems().find(candidate=>candidate.id===target);previewCategory=item?.category||'Все'}else previewCategory=target||'Все';renderLiveMenu();return}
+    if(button.hasAttribute('data-install-cart')){if(typeof count==='function'&&count()&&typeof navigate==='function'){close();navigate('cart')}else toast('Добавьте блюдо — оно появится здесь')}
+  });
   primary.addEventListener('click',async()=>{
     if(deferredPrompt){const prompt=deferredPrompt;deferredPrompt=null;await prompt.prompt();const choice=await prompt.userChoice;if(choice.outcome==='accepted'){remember();dialog.close()}else{updateMode();replay()}return}
+    if(ios){replay();toast('Нажмите «Поделиться», затем «На экран Домой»');return}
     close();
   });
+  window.refreshInstallMenu=renderLiveMenu;
   if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
   window.addEventListener('load',()=>setTimeout(open,1400),{once:true});
 })();

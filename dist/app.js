@@ -59,9 +59,8 @@ function applyRestaurantBrand(settings={}){
   const touchIcon=document.querySelector('link[rel="apple-touch-icon"]');if(touchIcon)touchIcon.href=logoUrl||'assets/app-icon-180.png';
   const manifest=document.querySelector('link[rel="manifest"]');if(manifest)manifest.href=String(settings.manifestUrl||'manifest.webmanifest');
   const appTitle=document.querySelector('meta[name="apple-mobile-web-app-title"]');if(appTitle)appTitle.content=name;
-  const installName=document.querySelector('#installPreviewName');if(installName)installName.textContent=name;
   const iconName=document.querySelector('#installIconName');if(iconName)iconName.textContent=name.length>12?name.slice(0,11)+'…':name;
-  const installLogo=document.querySelector('#installPreviewLogo');if(installLogo){installLogo.replaceChildren();if(logoUrl){const image=document.createElement('img');image.src=logoUrl;image.alt='';installLogo.append(image)}else installLogo.textContent=name.slice(0,1).toUpperCase()}
+  if(typeof window.refreshInstallMenu==='function')window.refreshInstallMenu();
 }
 applyRestaurantBrand();
 function hydrate(){document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=svg(e.dataset.icon))}function persist(){localStorage.setItem('sof-prototype',JSON.stringify({cart:state.cart,favorites:state.favorites}))}function toast(t){const e=document.querySelector('#toast');e.textContent=t;e.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>e.classList.remove('show'),2800)}

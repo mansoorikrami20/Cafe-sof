@@ -8,16 +8,13 @@
 <dialog id="installDialog" class="install-dialog" aria-labelledby="installTitle" aria-describedby="installDescription">
   <section class="install-sheet">
     <button type="button" class="install-close" data-install-dismiss aria-label="Закрыть инструкцию">×</button>
-    <span class="install-kicker">БЫСТРЫЙ ДОСТУП</span>
-    <h2 id="installTitle">Добавьте меню<br>на экран «Домой»</h2>
-    <p id="installDescription">Открывайте меню как приложение — без поиска ссылки и повторного сканирования QR-кода.</p>
-    <div class="install-tutorial" id="installTutorial" role="img" aria-label="Анимация: нажмите Поделиться, выберите На экран Домой и подтвердите добавление">
+    <span class="install-kicker">СОХРАНЯЙТЕ, ЧТОБЫ НЕ ПОТЕРЯТЬ</span>
+    <h2 id="installTitle">Сохраните меню<br>на экран «Домой»</h2>
+    <p id="installDescription">Любимые блюда всегда под рукой — открывайте меню одним касанием, без ссылки и повторного сканирования QR-кода.</p>
+    <div class="install-tutorial" id="installTutorial" aria-label="Интерактивное меню и инструкция по добавлению на экран Домой">
       <div class="tutorial-phone">
         <div class="tutorial-status"><b>9:41</b><span>●●●</span></div>
-        <div class="tutorial-site">
-          <div class="tutorial-site-head"><span class="tutorial-logo" id="installPreviewLogo">С</span><div><b id="installPreviewName">Соф</b><small>Электронное меню</small></div></div>
-          <div class="tutorial-banner"></div><div class="tutorial-cards"><i></i><i></i></div>
-        </div>
+        <div class="tutorial-site" id="installLiveMenu" aria-label="Мини-версия настоящего меню ресторана"></div>
         <div class="tutorial-toolbar"><span>‹</span><span>›</span><b class="tutorial-share" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V3m0 0L8 7m4-4 4 4M6 11v8h12v-8"/></svg></b><span>□</span><span>≡</span></div>
         <div class="tutorial-share-sheet">
           <div class="tutorial-grabber"></div>
@@ -29,7 +26,7 @@
       </div>
     </div>
     <ol class="install-steps"><li><b>1</b><span>Нажмите<br>«Поделиться»</span></li><li><b>2</b><span>Выберите<br>«На экран Домой»</span></li><li><b>3</b><span>Нажмите<br>«Добавить»</span></li></ol>
-    <button type="button" class="primary install-primary" id="installPrimary">Хорошо, добавлю</button>
+    <button type="button" class="primary install-primary" id="installPrimary">Добавить меню на экран</button>
     <button type="button" class="install-later" data-install-dismiss>Не сейчас</button>
   </section>
 </dialog>
