@@ -587,3 +587,95 @@
   top:10px;
   right:10px;
 }
+
+/* Compact cart upsell: drinks first, then other available dishes. */
+.cart-recommendations{
+  margin-top:10px;
+  padding:16px 0 15px 16px;
+  overflow:hidden;
+  border:1px solid #efefeb;
+  border-radius:18px;
+  background:#fff;
+}
+.cart-recommendation-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding-right:16px;
+}
+.cart-recommendation-head h2{margin:0;font-size:13px;font-weight:800}
+.cart-recommendation-head p{margin:4px 0 0;color:#999a95;font-size:8px}
+.cart-recommendation-head>span{
+  min-width:24px;
+  height:24px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:#fff0ea;
+  color:var(--orange);
+  font-size:8px;
+  font-weight:800;
+}
+.cart-recommendation-scroll{
+  display:flex;
+  gap:9px;
+  margin-top:12px;
+  padding:0 16px 3px 0;
+  overflow-x:auto;
+  overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:none;
+}
+.cart-recommendation-scroll::-webkit-scrollbar{display:none}
+.cart-recommendation-card{
+  flex:0 0 132px;
+  overflow:hidden;
+  border:1px solid #ecece7;
+  border-radius:15px;
+  background:#fafaf8;
+  scroll-snap-align:start;
+}
+.cart-recommendation-card>img{
+  display:block;
+  width:100%;
+  aspect-ratio:1 / 1;
+  object-fit:cover;
+  background:#f0f0ed;
+}
+.cart-recommendation-card>div{padding:9px}
+.cart-recommendation-card small{
+  display:block;
+  overflow:hidden;
+  color:var(--orange);
+  font-size:6px;
+  font-weight:800;
+  letter-spacing:.35px;
+  text-overflow:ellipsis;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+.cart-recommendation-card h3{
+  min-height:30px;
+  margin:5px 0 8px;
+  overflow:hidden;
+  font-size:10px;
+  line-height:1.45;
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+}
+.cart-recommendation-buy{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.cart-recommendation-buy strong{font-size:11px;white-space:nowrap}
+.cart-recommendation-buy .plus{
+  width:29px;
+  height:29px;
+  display:grid;
+  place-items:center;
+  flex:0 0 29px;
+  padding:0;
+  border-radius:50%;
+  background:#20211f;
+  color:#fff;
+  font-size:17px;
+}
