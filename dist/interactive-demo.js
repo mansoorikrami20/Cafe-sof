@@ -12,7 +12,7 @@ function DemoControls(){
   const update=(key,value)=>setFlags(current=>({...current,[key]:value}));
   useEffect(()=>window.sofDemo.setFlags(flags),[flags]);
   const reset=()=>{const next={delivery:true,onlinePayment:true,sbp:true,languages:['ru','en','uz'],theme:'light',restaurantOpen:true,networkOnline:true};setFlags(next);window.sofDemo.resetCart()};
-  return html`<>
+  return html`<div className="demo-controls-root">
     <button className="demo-fab" type="button" onClick=${()=>setOpen(true)} aria-label="Открыть настройки демо">⚙</button>
     <button className=${'demo-scrim '+(open?'show':'')} type="button" onClick=${()=>setOpen(false)} aria-label="Закрыть настройки"></button>
     <aside className=${'demo-drawer '+(open?'open':'')} aria-hidden=${!open}>
@@ -31,7 +31,7 @@ function DemoControls(){
       <div className="demo-proof">Перевод: <b>${flags.languages.length?'есть в DOM':'отсутствует в DOM'}</b><br/>Оплата: <b>${[flags.onlinePayment&&'карта',flags.sbp&&'СБП','на месте'].filter(Boolean).join(', ')}</b></div>
       <button className="demo-reset" type="button" onClick=${reset}>Сбросить демо</button>
     </aside>
-  </>`;
+  </div>`;
 }
 
 ReactDOM.createRoot(document.getElementById('demoControls')).render(html`<${DemoControls}/>`);
