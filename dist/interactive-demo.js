@@ -83,7 +83,7 @@ function App(){
   const lineItems=DISHES.filter(d=>cart[d.id]).map(d=>({...d,qty:cart[d.id]}));
   const cartCount=Object.values(cart).reduce((sum,n)=>sum+n,0);
   const subtotal=lineItems.reduce((sum,d)=>sum+d.price*d.qty,0);
-  const discount=promo.ok?Math.min(promo.discount,subtotal):0;
+  const discount=promo.ok?(promo.code==='SOF10'?Math.round(subtotal*.1):Math.min(promo.discount,subtotal)):0;
   const finalTotal=Math.max(0,subtotal-discount);
 
   function toggleFlag(key){setFlags(prev=>({...prev,[key]:!prev[key]}))}
