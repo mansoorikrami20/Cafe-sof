@@ -539,3 +539,28 @@
 .receipt-awaiting-note{margin:13px 0 0;padding:10px;border:1px dashed #cfc7ba;border-radius:10px;color:#6e685f;text-align:center;font-size:8px;font-weight:800;letter-spacing:.08em}
 .receipt-success.is-awaiting .success-check{background:#2f302d}
 @media(max-width:360px){.payment-stage h1,.payment-result h1{font-size:22px}.payment-card-preview{height:124px}.payment-qr{width:136px;height:136px}}
+
+/* Dish cards: standard background photos, always rendered as a clean 1:1 square. */
+.food .photo{
+  width:100%;
+  height:auto;
+  aspect-ratio:1 / 1;
+  margin:0;
+  padding:0;
+  border-radius:16px;
+  overflow:hidden;
+  background:#f0f0ed;
+}
+.food .photo img{
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:none;
+  object-fit:cover;
+  object-position:center;
+  filter:none;
+  transform:none;
+}
+.food:nth-child(2n) .photo img{transform:none}
+.food:hover .photo img,.food:nth-child(2n):hover .photo img{transform:scale(1.02)}
+@media(min-width:850px){.food .photo{height:auto}.food .photo img{height:100%}}
