@@ -1,0 +1,1064 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <!-- Один HTML-файл: дизайн, стили и интерактивная логика собраны внутри. -->
+  <base href="https://sof-cafe-preview-ky493msw5-mansoors-projects-093e8076.vercel.app/">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f8f8f7">
+  <title>Соф — интерактивная проверка</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;650;700;750;800&display=swap');
+:root{--orange:#ff7849;--ink:#20211f;--gray:#959693;--line:#eeefec;--bg:#f8f8f7}*{box-sizing:border-box}body{margin:0;background:#eaeae7;color:var(--ink);font-family:Manrope,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14px}button,input,textarea,select{font:inherit}button,a{-webkit-tap-highlight-color:transparent}button{cursor:pointer;color:inherit;border:0}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ffad8e;outline-offset:3px}button:disabled{opacity:.45;cursor:default}svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}i{display:inline-flex;font-style:normal}.app{width:100%;max-width:440px;min-height:100dvh;background:var(--bg);margin:auto;position:relative;padding:0 20px 120px}.desktop-note{display:none}header{display:flex;justify-content:space-between;align-items:center;padding:28px 0 24px;gap:16px}.location{display:flex;align-items:center;gap:10px;padding:0;background:none;text-align:left}.location small{display:block;color:#969791;font-size:10px;margin-bottom:3px}.location strong{font-size:12px;font-weight:650}.location strong span{margin-left:6px}.icon-box,.circle{width:39px;height:39px;border:1px solid #e9eae5;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:transparent;flex-shrink:0}.circle{position:relative}.circle b{position:absolute;top:-3px;right:-3px;border-radius:20px;background:var(--orange);color:white;min-width:16px;height:16px;font-size:9px;align-content:center}.intro{margin:0 0 22px;font-size:27px;font-weight:800;letter-spacing:-1.2px;line-height:1.3}.intro span{font-weight:450;color:#9b9c97}.search{display:flex;gap:9px;align-items:center;margin-bottom:22px}.search label{height:44px;border-radius:30px;background:white;display:flex;align-items:center;gap:9px;padding:0 14px;flex:1;border:1px solid #f0f0ed}.search svg{width:16px;height:16px;color:#92938d}.search input{border:0;outline:0!important;background:none;width:100%;font-size:11px;color:var(--ink)}.search .circle{background:var(--ink);color:#fff;height:43px;width:43px;border:0}.modes{display:flex;border-radius:30px;padding:4px;background:#ededeb;margin-bottom:20px;gap:4px}.modes button{width:50%;border-radius:24px;padding:9px;background:none;font-size:11px;font-weight:650}.modes button.active{background:white;box-shadow:0 2px 5px #00000008}.categories{display:flex;gap:17px;overflow:auto;scrollbar-width:none;margin:0 -20px 21px;padding:0 20px 3px}.category{background:none;padding:0;min-width:52px;color:#969791;font-size:9px;position:relative;padding-bottom:12px}.category img{width:44px;height:40px;object-fit:contain;display:block;margin:0 auto 7px}.category .mini{display:block;font-size:27px;height:40px;line-height:40px;margin-bottom:7px}.category.active{color:var(--ink);font-weight:800}.category.active:after{content:'';height:3px;width:22px;position:absolute;bottom:0;left:50%;transform:translateX(-50%);border-radius:4px;background:var(--ink)}.section-title{display:flex;justify-content:space-between;align-items:center;margin:8px 0 16px}.section-title h2{font-size:14px;margin:0;font-weight:800}.section-title small{font-size:9px;color:#9d9e98}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.food{background:white;border-radius:19px;overflow:hidden;position:relative;border:1px solid #f1f1ee;min-width:0;padding:8px 10px 13px}.food .photo{height:114px;display:flex;align-items:center;justify-content:center;padding-top:6px;cursor:pointer}.food .photo img{max-width:110%;height:100px;object-fit:contain;filter:drop-shadow(0 9px 6px #00000015);transition:transform .2s}.food:hover .photo img{transform:translateY(-3px)}.food h3{font-size:11px;line-height:1.4;margin:9px 0 3px;font-weight:750;cursor:pointer}.food .weight{font-size:9px;color:#a4a59f;margin:0 0 12px}.price-row{display:flex;align-items:center;justify-content:space-between;gap:3px}.price{font-size:17px;letter-spacing:-.7px;font-weight:800;white-space:nowrap}.price em{font-style:normal;font-size:11px;color:var(--orange);margin-left:3px}.qty{display:flex;align-items:center;gap:7px;font-size:10px;font-weight:700}.qty button{border-radius:50%;height:25px;min-width:25px;background:#f6f6f4;font-size:15px;padding:0}.qty button.plus{background:#232421;color:white}.heart{position:absolute;top:9px;right:9px;width:26px;height:26px;border-radius:50%;background:#ffffffc7;color:#aaa;z-index:1}.heart.on{color:var(--orange)}.heart svg{width:14px;height:14px}.heart.on svg{fill:var(--orange);stroke:var(--orange)}.subtle{color:#a4a59d;font-size:10px;line-height:1.8;text-align:center;margin:27px 0 5px}.bottom-nav{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:calc(100% - 36px);max-width:404px;height:63px;padding:8px 10px;background:#20211f;color:#fff;border-radius:40px;display:flex;justify-content:space-around;align-items:center;box-shadow:0 9px 25px #20211f28;z-index:10}.bottom-nav button{background:none;color:#aaa;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;position:relative}.bottom-nav button.active{background:var(--orange);color:white}.bottom-nav svg{width:20px;height:20px}.bottom-nav .nav-count{position:absolute;right:0;top:1px;background:var(--orange);color:white;border-radius:10px;font-size:8px;min-width:14px;padding:2px}.cart-floating{position:fixed;bottom:91px;left:50%;transform:translateX(-50%);width:calc(100% - 40px);max-width:400px;border-radius:32px;background:#20211f;color:white;display:flex;justify-content:space-between;align-items:center;padding:9px 10px 9px 17px;box-shadow:0 6px 20px #0002;z-index:9}.cart-floating small{font-size:10px}.cart-floating strong{font-size:12px;margin-left:auto;margin-right:12px}.cart-floating .round{display:inline-flex;background:var(--orange);width:35px;height:35px;border-radius:50%;align-items:center;justify-content:center}.app:has(.cart-floating){padding-bottom:176px}.page-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 23px}.page-head h1{font-size:17px;font-weight:650;margin:0;letter-spacing:-.5px}.cart-list{display:flex;flex-direction:column;gap:10px}.cart-item{display:flex;gap:12px;padding:12px;background:white;border:1px solid #efefeb;border-radius:18px;align-items:center}.cart-item img{width:81px;height:70px;object-fit:contain}.cart-details{flex:1;min-width:0}.cart-details h3{font-size:12px;margin:0 0 6px}.cart-details small{font-size:9px;color:#999}.cart-details .price-row{margin-top:10px}.cart-details .price{font-size:14px}.panel{background:white;border-radius:18px;padding:18px;margin-top:15px;border:1px solid #efefeb}.panel h2{font-size:12px;margin:0 0 16px;font-weight:750}.summary-row{display:flex;justify-content:space-between;font-size:11px;margin:12px 0;color:#92938d}.summary-row span:last-child{color:#373833}.summary-row.total{border-top:1px dashed #e6e7e1;padding-top:15px;color:#222;font-weight:800;font-size:13px}.primary{background:var(--ink);color:white;border-radius:30px;padding:15px 19px;width:100%;font-size:12px;margin-top:15px;font-weight:650}.orange{background:var(--orange)}.empty{padding:55px 16px;text-align:center}.empty>.icon-box{width:72px;height:72px;background:#efefeb;margin-bottom:16px}.empty h2{font-size:19px}.empty p,.muted{font-size:12px;color:#989991;line-height:1.8}.field{display:block;font-size:10px;font-weight:650;margin:16px 0}.field input,.field textarea{width:100%;padding:12px;border:1px solid #e8e9e3;background:#fafbf8;border-radius:12px;display:block;margin-top:7px;font-size:12px}.field textarea{resize:vertical;min-height:64px}.radio{display:flex;align-items:center;gap:9px;font-size:11px;padding:13px 0;border-bottom:1px solid #f0f0ed}.radio:last-child{border:0}.radio input{accent-color:var(--orange)}.radio .payment{width:30px;font-size:11px;font-weight:800}.radio small{margin-left:auto;color:#999}.profile-icon{background:#ff78491a;color:var(--orange);width:70px;height:70px;border-radius:50%;display:grid;place-items:center;margin:15px auto}.profile-icon svg{width:32px;height:32px}.profile-title{text-align:center}.profile-title h2{font-size:21px;margin-bottom:6px}.profile-title p{font-size:11px;color:#999}.menu-row{display:flex;align-items:center;gap:13px;padding:16px 0;border-bottom:1px solid #f1f1ee;background:none;width:100%;font-size:12px;text-align:left}.menu-row:last-child{border:0}.menu-row span:last-child{margin-left:auto;color:#999}.empty-shop{background:linear-gradient(140deg,#fff4ec,#fff);border-radius:24px;padding:30px 24px;margin-top:20px}.empty-shop h2{font-size:25px;letter-spacing:-1px}.empty-shop p{font-size:12px;line-height:1.8;color:#96958c}.detail-photo{width:100%;height:200px;object-fit:contain;filter:drop-shadow(0 10px 9px #0002);margin:10px 0}.detail-name{font-size:24px;letter-spacing:-1px;margin:15px 0 6px}.detail-weight{color:#aaa;font-size:12px}.detail-desc{font-size:13px;line-height:1.9;color:#888}.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:15px}.sheet-head h2{font-size:19px;letter-spacing:-.6px;margin:0}.branch-option{display:flex;gap:12px;align-items:center;width:100%;background:#fafaf8;border:1px solid #ebebe5;border-radius:17px;padding:15px;text-align:left;margin-top:22px}.branch-option strong{font-size:12px}.branch-option small{font-size:10px;display:block;color:#999;margin-top:6px;line-height:1.6}.branch-option>span:last-child{margin-left:auto}dialog{border:0;border-radius:26px;padding:25px;width:calc(100% - 30px);max-width:420px;max-height:85dvh;box-shadow:0 20px 100px #0002;background:#fff}dialog::backdrop{background:#16171366;backdrop-filter:blur(5px)}#toast{position:fixed;top:20px;left:50%;transform:translate(-50%,-20px);background:#222;color:#fff;border-radius:16px;padding:14px 20px;max-width:90%;font-size:12px;z-index:100;opacity:0;transition:.2s;pointer-events:none}#toast.show{opacity:1;transform:translate(-50%,0)}[hidden]{display:none!important}.success{text-align:center;padding:30px 5px}.success .icon-box{background:#ff78491a;color:var(--orange);width:76px;height:76px;margin-bottom:12px}.success h2{font-size:24px;letter-spacing:-1px}.success p{color:#999;font-size:12px;line-height:1.9}.no-results{grid-column:1/-1;padding:30px 10px;color:#999;text-align:center;font-size:12px}@media(min-width:850px){body{min-height:100dvh;display:flex;align-items:flex-start;justify-content:center;gap:100px;padding:45px 30px;background:radial-gradient(ellipse at 18% 85%,#ffddca55,transparent 60%),#efefeb}.desktop-note{display:block;position:sticky;top:75px;width:360px;padding-top:32px}.brand{font-size:44px;letter-spacing:12px;color:#242520;text-decoration:none;font-weight:800}.brand span{display:block;font-size:8px;letter-spacing:5px;font-weight:500;margin-top:2px}.desktop-note h1{font-size:46px;line-height:1.2;letter-spacing:-2px;margin-top:82px}.desktop-note p{font-size:13px;color:#888b80;line-height:2}.design-tags{display:flex;gap:7px;margin-top:30px}.design-tags span{font-size:10px;border:1px solid #d9dcd0;border-radius:25px;padding:8px 13px}.desktop-note small{display:block;font-size:10px;color:#999e90;margin-top:85px}.app{margin:0;border:8px solid white;border-radius:38px;box-shadow:0 35px 80px #22222215;min-height:840px;max-width:406px;overflow:clip}.bottom-nav,.cart-floating{left:calc(50% + 230px);max-width:350px}.bottom-nav{bottom:26px}.cart-floating{bottom:100px}header{padding-top:23px}.intro{font-size:25px}.grid{gap:10px}.food .photo{height:105px}.food .photo img{height:93px}.food h3{font-size:10px}.price{font-size:16px}}@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* Main menu aligned with the supplied DashBite reference. */
+.sold-out{font-size:9px;line-height:1.5;color:#777}.cafe-contact{font-size:10px;color:#73796c;text-align:center;line-height:1.8;padding:16px 0}
+.header-actions{display:flex;gap:9px;align-items:center}header{padding:25px 0 21px}.header-actions .circle{width:34px;height:34px}.header-actions svg{width:17px;height:17px}.location .icon-box{width:33px;height:33px}.intro{font-size:25px;letter-spacing:-1.1px;white-space:nowrap;margin:0 0 21px;line-height:1.35}.intro span{font-size:23px;font-weight:400}.search{margin-bottom:0}.search label{height:43px;border:0;box-shadow:0 4px 12px #22222202}.search .circle{width:43px;height:43px}.arc-shell{height:127px;position:relative;margin:12px -20px 3px;isolation:isolate;overflow:hidden}.arc-backdrop{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 78% 125% at 50% 105%,transparent 76%,#f0f0ed 77%,#f4f4f1 90%,transparent 91%);opacity:.75}.arc-track{position:relative;display:flex;gap:13px;height:125px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-snap-type:x mandatory;touch-action:pan-x;overscroll-behavior-x:contain;padding:13px 0 0}.arc-track::-webkit-scrollbar{display:none}.arc-category{padding:0;flex:0 0 61px;height:74px;background:none;scroll-snap-align:center;display:flex;align-items:center;flex-direction:column;gap:7px;will-change:transform;transition:opacity .15s;font-size:9px;color:#999b95;position:relative}.arc-category img{width:43px;height:37px;object-fit:contain;filter:drop-shadow(0 4px 3px #0000000c)}.arc-category span{white-space:nowrap}.arc-category b{display:block;width:22px;height:3px;border-radius:2px;background:transparent;margin-top:1px}.arc-category.active{font-weight:800;color:#242621}.arc-category.active b{background:#242621}.grid{gap:29px 13px;padding-top:2px}.food{isolation:isolate;overflow:visible;background:transparent;border:0;border-radius:0;padding:0 10px 12px;min-height:218px;position:relative}.food:before{content:'';position:absolute;inset:39px 0 0;background:white;border-radius:17px;box-shadow:0 5px 10px #25262003;z-index:-1}.food .photo{height:130px;padding:0;margin:0 -15px;position:relative}.food .photo img{height:143px;width:calc(100% + 10px);max-width:none;object-fit:contain;filter:drop-shadow(0 9px 5px #00000017);transform:rotate(-6deg)}.food:nth-child(2n) .photo img{transform:rotate(6deg)}.food:hover .photo img{transform:translateY(-3px) rotate(-6deg)}.food:nth-child(2n):hover .photo img{transform:translateY(-3px) rotate(6deg)}.food-copy{padding-top:0;text-align:center}.dish-label{display:inline-block;border-radius:9px;background:#242521;color:white;font-size:6px;line-height:12px;padding:0 6px;letter-spacing:.1px}.food h3{font-size:11px;font-weight:650;line-height:1.4;margin:5px 0 2px;letter-spacing:-.15px;min-height:15px}.food .weight{font-size:8px;margin:0 0 13px;color:#a2a49c}.food .price-row{text-align:left;align-items:center;min-height:27px}.price{font-size:20px;font-weight:800;letter-spacing:-.9px}.price em{font-size:11px;color:var(--orange);margin:0 3px 0 0;letter-spacing:0;font-weight:650}.qty{gap:5px}.qty button{width:25px;height:25px;min-width:25px}.qty:has(span) button{width:22px;height:22px;min-width:22px}.qty:has(span){font-size:9px;gap:4px}.food .qty:not(:has(span)) button.plus{background:#f5f5f3;color:#20211f}.app:has(.cart-floating) .bottom-nav{display:none}.cart-floating{bottom:max(16px,env(safe-area-inset-bottom));padding:8px 9px 8px 16px;min-height:55px;border-radius:29px}.app:has(.cart-floating){padding-bottom:105px}.cart-floating small{font-size:10px}.cart-floating strong{font-weight:600;font-size:12px}.cart-floating .round{width:37px;height:37px}.subtle{font-size:9px;margin-top:24px}.detail-photo{filter:drop-shadow(0 12px 8px #00000012)}@media(max-width:360px){.intro{font-size:22px}.intro span{font-size:19px}.price{font-size:18px}.food{padding-left:8px;padding-right:8px}.food h3{font-size:10px}}@media(min-width:850px){.intro{font-size:23px}.intro span{font-size:20px}.arc-shell{height:126px}.food .photo{height:124px}.food .photo img{height:140px}.food h3{font-size:10px}.food{min-height:212px}.cart-floating{bottom:26px}}
+/* A single true circle shared by the orbit and its background. */
+.arc-shell{height:154px;margin-top:12px;--ring-radius:240px}.arc-backdrop{inset:auto;left:50%;top:35px;width:calc(var(--ring-radius)*2);height:calc(var(--ring-radius)*2);transform:translateX(-50%);border-radius:50%;background:#f1f1ee;opacity:1;box-shadow:inset 0 0 0 27px #f5f5f2,inset 0 0 0 54px #f9f9f6;pointer-events:none}.arc-track{display:block;position:relative;height:154px;overflow:hidden;padding:0;scroll-snap-type:none;touch-action:pan-y;user-select:none;cursor:grab}.arc-track:active{cursor:grabbing}.arc-category{position:absolute;left:50%;top:16px;width:62px;height:86px;gap:7px;transition:opacity .1s;flex:none;touch-action:pan-y;-webkit-tap-highlight-color:transparent}.arc-category img{pointer-events:none;width:44px;height:37px}.arc-category span{pointer-events:none;font-size:9px}.arc-category:focus-visible{outline:2px solid var(--orange);outline-offset:1px;border-radius:14px}.profile-title{padding:0 0 8px}.profile-title h2{font-size:21px;letter-spacing:-.6px;line-height:1.4}.profile-title p{line-height:1.7}.guest-chip{display:inline-block;padding:6px 12px;background:#eeefeb;border-radius:20px;font-size:9px;color:#777a70}.login-panel h2{font-size:14px}.auth-button{width:100%;display:flex;align-items:center;gap:12px;border-radius:14px;margin:9px 0;padding:13px 14px;font-size:12px;font-weight:650;min-height:48px}.auth-button span:last-child{margin-left:auto}.auth-button b{font-size:20px;width:23px;text-align:center;line-height:1}.auth-button.yandex{background:#ffda39;color:#20211f}.auth-button.phone{background:#242521;color:white}.auth-button.max{background:#efedff;color:#5b44ce}.auth-button.max b{background:linear-gradient(135deg,#4298ff,#7e42dd);color:white;border-radius:8px;font-size:14px;padding:5px 0}.auth-button svg{width:21px;height:21px}.auth-note{font-size:9px;color:#92958b;text-align:center;margin:13px 0 0}.profile-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.profile-shortcuts button{background:white;border:1px solid #efefeb;border-radius:18px;padding:18px 12px;text-align:left;display:flex;flex-direction:column;gap:7px}.profile-shortcuts svg{width:22px;height:22px;color:var(--orange);margin-bottom:4px}.profile-shortcuts strong{font-size:12px}.profile-shortcuts small{font-size:9px;color:#999}.setting-row{display:flex;align-items:center;justify-content:space-between;width:100%;gap:14px;background:none;text-align:left;padding:12px 0;border-bottom:1px solid #f1f1ee}.setting-row:last-child{border:0}.setting-row strong{display:block;font-size:11px;font-weight:600}.setting-row small{display:block;font-size:9px;line-height:1.6;color:#999;margin-top:4px}.toggle{flex-shrink:0;width:38px;height:23px;background:#dedfd9;border-radius:20px;position:relative;transition:background .2s}.toggle:after{content:'';position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:white;box-shadow:0 1px 3px #0001;transition:transform .2s}.toggle.on{background:var(--orange)}.toggle.on:after{transform:translateX(15px)}.connection-note{font-size:11px;line-height:1.8;border-radius:13px;background:#fff4e9;color:#86613d;padding:13px;margin:16px 0}.provider-hero{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font-size:36px;margin:28px 0 20px}.provider-hero.yandex{background:#ffda39}.provider-hero.max{background:linear-gradient(135deg,#4298ff,#7e42dd);color:white}#accountDialog h3{font-size:19px}#accountDialog .muted{font-size:12px}button:focus-visible{outline:2px solid var(--orange);outline-offset:3px}@media(min-width:850px){.arc-shell{height:154px}}
+
+/* Compact, shallow circular category arc and larger quantity controls. */
+.arc-shell,.arc-track{height:116px}.arc-shell{--ring-radius:513px;margin-top:9px;margin-bottom:3px}.arc-backdrop{top:29px;box-shadow:inset 0 0 0 22px #f5f5f2,inset 0 0 0 44px #f9f9f6}.arc-category{top:10px;height:74px}
+.qty button{width:32px;height:32px;min-width:32px;font-size:20px;line-height:1;display:inline-flex;align-items:center;justify-content:center;position:relative}.qty button:before{content:'';position:absolute;inset:-5px;border-radius:50%}.qty:has(span) button{width:29px;height:29px;min-width:29px;font-size:18px}.qty:has(span){gap:4px;font-size:10px}.food .price-row{min-height:34px}.dish-label{font-size:6px;letter-spacing:.2px;padding:1px 7px}
+
+/* Premium SOF promotional carousel */
+.sof-banner{position:relative;margin:0 0 23px;border-radius:24px;overflow:hidden;background:#efe8df;box-shadow:0 13px 32px #29231c12}
+.sof-banner-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.sof-banner-track::-webkit-scrollbar{display:none}
+.sof-banner-slide{position:relative;display:flex;align-items:center;min-width:100%;height:172px;padding:22px 15px 26px 23px;scroll-snap-align:start;overflow:hidden;isolation:isolate}
+.sof-banner-slide:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 82% 42%,#ffffff4d 0 25%,transparent 55%);z-index:-1}
+.sof-banner-copy{width:58%;position:relative;z-index:2}
+.sof-banner-copy small{display:block;margin-bottom:6px;font-size:8px;font-weight:800;letter-spacing:1.25px;text-transform:uppercase;opacity:.72}
+.sof-banner-copy h2{margin:0 0 6px;font-size:25px;line-height:1.02;letter-spacing:-1.15px}
+.sof-banner-copy p{margin:0 0 11px;font-size:9px;line-height:1.45;opacity:.76}
+.sof-banner-copy strong{display:inline-flex;align-items:center;min-height:27px;padding:0 12px;border-radius:99px;background:#20211f;color:#fff;font-size:9px;letter-spacing:.1px}
+.sof-banner-slide img{position:absolute;right:-18px;bottom:-12px;width:52%;height:155px;object-fit:contain;filter:drop-shadow(0 14px 10px #0003);z-index:1}
+.sof-banner-slide.tone-orange{background:linear-gradient(135deg,#ffd5bd,#ff956c);color:#271c17}
+.sof-banner-slide.tone-charcoal{background:linear-gradient(135deg,#30322f,#171816);color:#fff}
+.sof-banner-slide.tone-charcoal .sof-banner-copy strong{background:#ff7849}
+.sof-banner-slide.tone-cream{background:linear-gradient(135deg,#f4eadb,#e7cfaa);color:#33271c}
+.sof-banner-dots{position:absolute;z-index:4;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:5px;pointer-events:none}
+.sof-banner-dots button{width:5px;height:5px;padding:0;border-radius:50%;background:#ffffff91;box-shadow:0 0 0 1px #0000000d;pointer-events:auto;transition:width .2s,background .2s}
+.sof-banner-dots button.active{width:17px;border-radius:8px;background:#fff}
+@media (max-width:360px){.sof-banner-slide{height:158px;padding-left:19px}.sof-banner-copy h2{font-size:22px}.sof-banner-slide img{height:142px}}
+@media (prefers-reduced-motion:reduce){.sof-banner-track{scroll-behavior:auto}.sof-banner-dots button{transition:none}}
+
+/* SOF spacing refinement: search, banner, categories */
+.search{margin-bottom:16px!important}
+.search label{height:46px}
+.search input{font-size:12.5px}
+.search .circle{width:46px;height:46px}
+.sof-banner{margin-bottom:20px;border-radius:22px;box-shadow:0 12px 26px #29231c0d}
+.arc-shell{height:96px;margin:0 -20px 14px;overflow:hidden}
+.arc-backdrop{background:radial-gradient(ellipse 118% 92% at 50% 126%,transparent 70%,#eeeeeb 71%,#f6f6f3 88%,transparent 89%);opacity:.55}
+.arc-track{height:94px;padding-top:5px}
+.arc-category{flex-basis:59px;height:69px;gap:5px;font-size:10.5px}
+.arc-category img{width:41px;height:35px}
+.arc-category b{width:20px;height:3px;margin-top:0}
+.arc-category.active{font-size:11px}
+.grid{padding-top:12px}
+@media (max-width:360px){
+  .search{margin-bottom:14px!important}
+  .sof-banner{margin-bottom:17px}
+  .arc-shell{height:92px;margin-bottom:12px}
+  .arc-track{height:90px}
+  .arc-category{font-size:10px}
+  .grid{padding-top:9px}
+}
+
+
+/* Premium checkout flow */
+.checkout-steps{display:flex;align-items:flex-start;justify-content:center;padding:0 14px 18px;margin-top:-5px}.checkout-steps span{display:grid;justify-items:center;gap:5px;min-width:45px;color:#b7b8b3}.checkout-steps em{width:26px;height:26px;border-radius:50%;background:#eeefec;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:800}.checkout-steps em svg{width:13px;height:13px}.checkout-steps small{font-size:8px;font-weight:650}.checkout-steps b{height:1px;background:#e2e3de;flex:1;margin:13px 6px 0;max-width:62px}.checkout-steps .done,.checkout-steps .active{color:var(--ink)}.checkout-steps .done em{background:#e9f4ed;color:#2c7650}.checkout-steps .active em{background:var(--orange);color:#fff;box-shadow:0 5px 14px #ff784944}
+#checkoutForm{padding-bottom:24px}#checkoutForm>.panel{border-radius:24px;padding:20px;margin-top:4px;box-shadow:0 7px 24px #22210d08;border-color:#ecece7}.checkout-methods{margin-top:0!important}.section-heading{display:flex;align-items:center;gap:11px;margin-bottom:17px}.section-heading>span{width:27px;height:27px;border-radius:9px;background:#fff0e9;color:var(--orange);display:grid;place-items:center;font-size:11px;font-weight:800;flex:0 0 auto}.section-heading h2{margin:0!important;font-size:14px!important;letter-spacing:-.25px}.section-heading p{margin:3px 0 0;color:#a1a29d;font-size:9px;line-height:1.4}
+.fulfillment-grid{display:grid;gap:9px}.fulfillment-card{position:relative;display:flex;align-items:center;gap:12px;padding:13px;border:1px solid #e9eae5;border-radius:17px;background:#fbfbf9;transition:border-color .18s,background .18s,transform .18s;cursor:pointer}.fulfillment-card:active{transform:scale(.985)}.fulfillment-card input,.payment-card input{position:absolute;opacity:0;pointer-events:none}.fulfillment-icon{width:42px;height:42px;border-radius:13px;background:#f0f1ed;color:#555752;display:grid;place-items:center;flex:0 0 auto}.fulfillment-icon svg{width:22px;height:22px}.fulfillment-copy{display:grid;gap:3px}.fulfillment-copy strong{font-size:11px}.fulfillment-copy small{font-size:8px;color:#a0a19c;line-height:1.35}.choice-check{width:22px;height:22px;border:1px solid #dfe0da;border-radius:50%;display:grid;place-items:center;margin-left:auto;color:transparent}.choice-check svg{width:12px;height:12px;stroke-width:2.3}.fulfillment-card.selected,.fulfillment-card:has(input:checked){border-color:#ff9b77;background:#fff7f3}.fulfillment-card.selected .fulfillment-icon,.fulfillment-card:has(input:checked) .fulfillment-icon{background:var(--orange);color:#fff}.fulfillment-card.selected .choice-check,.fulfillment-card:has(input:checked) .choice-check{background:var(--orange);border-color:var(--orange);color:#fff}
+.checkout-field{margin:13px 0!important}.checkout-field>span{display:flex;align-items:center;gap:5px;font-size:9px;color:#52534f;margin:0 2px 7px}.checkout-field>span i{font-style:normal;color:#aaa;font-weight:500}.input-shell{display:flex;align-items:center;gap:10px;border:1px solid #e7e8e2;background:#fafbf8;border-radius:15px;padding:0 13px;min-height:48px;transition:border-color .18s,box-shadow .18s}.input-shell:focus-within{border-color:#ff9b77;box-shadow:0 0 0 3px #ff784916;background:#fff}.input-shell>svg{width:18px;height:18px;color:#a2a39e;flex:0 0 auto}.checkout-field .input-shell input,.checkout-field .input-shell textarea{border:0!important;background:transparent!important;border-radius:0!important;margin:0!important;padding:13px 0!important;outline:0!important;box-shadow:none!important;font-size:11px;min-width:0}.textarea-shell{align-items:flex-start}.textarea-shell>svg{margin-top:14px}.checkout-field .textarea-shell textarea{min-height:68px}
+.checkout-payment{overflow:hidden}.payment-carousel{position:relative;margin:0 -16px;padding:0 16px}.payment-carousel:after{content:"";position:absolute;top:0;right:0;bottom:4px;width:24px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.96))}.payment-grid{display:flex;gap:9px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:1px 26px 5px 0}.payment-grid::-webkit-scrollbar{display:none}.payment-card{position:relative;min-width:148px;flex:0 0 148px;display:grid;grid-template-columns:33px 1fr;align-items:center;gap:9px;padding:11px;border:1px solid #e7e8e2;border-radius:15px;background:#fafbf8;cursor:pointer;scroll-snap-align:start}.payment-card>.payment-method-icon{width:33px;height:33px;border-radius:10px;background:#eff0ec;display:grid;place-items:center}.payment-card svg{width:18px;height:18px}.payment-card strong{font-size:9px}.payment-copy{display:grid;gap:2px;min-width:0}.payment-copy small{color:#999a95;font-size:7px;line-height:1.3}.payment-card:has(input:checked){border-color:#ff9b77;background:#fff7f3}.payment-card:has(input:checked)>.payment-method-icon{background:var(--orange);color:#fff}
+.table-order-panel{text-align:left}.table-number .input-shell{min-height:64px;border-color:#ffbea6;background:#fff8f5}.table-number .input-shell svg{width:24px;height:24px;color:var(--orange)}.table-number input{font-size:18px!important;font-weight:750;letter-spacing:.2px}.table-hint{display:flex;align-items:center;gap:8px;background:#eef7f1;color:#43705a;border-radius:13px;padding:11px 12px;font-size:8px;line-height:1.45}.table-hint svg{width:15px;height:15px;flex:0 0 auto}
+.checkout-total h2{font-size:14px!important}.checkout-submit{min-height:50px;background:linear-gradient(135deg,#262724,#171815);box-shadow:0 8px 20px #1f201d24;font-size:11px}.secure-note{display:flex;justify-content:center;align-items:center;gap:6px;color:#999a95;font-size:8px;margin:11px 0 0}.secure-note svg{width:13px;height:13px;color:#4c815f}.checkout-total .summary-row{font-size:10px}.checkout-total .summary-row.total{font-size:14px}
+@media(max-width:360px){#checkoutForm>.panel{padding:17px}.fulfillment-card{padding:11px}.fulfillment-icon{width:38px;height:38px}.fulfillment-copy small{font-size:7.5px}.payment-card{grid-template-columns:30px 1fr;padding:9px}.payment-card>.payment-method-icon{width:30px;height:30px}}
+
+
+/* Compact horizontal fulfillment selector */
+.fulfillment-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.fulfillment-card{min-width:0;min-height:90px;flex-direction:column;justify-content:center;align-items:center;gap:8px;padding:12px 5px 10px;text-align:center}
+.fulfillment-icon{width:40px;height:40px;border-radius:13px}
+.fulfillment-icon svg{width:21px;height:21px}
+.fulfillment-copy{display:block;min-width:0;width:100%}
+.fulfillment-copy strong{display:block;font-size:9px;line-height:1.2;white-space:nowrap;letter-spacing:-.15px}
+.fulfillment-copy small{display:none}
+.choice-check{position:absolute;top:6px;right:6px;width:17px;height:17px}
+.choice-check svg{width:10px;height:10px}
+@media(max-width:360px){.fulfillment-grid{gap:5px}.fulfillment-card{min-height:84px;padding:10px 3px 8px}.fulfillment-icon{width:36px;height:36px}.fulfillment-copy strong{font-size:8px}.choice-check{top:5px;right:5px}}
+
+
+/* Wide category carousel with soft edge fade */
+.app{overflow-x:clip}
+.arc-shell{width:calc(100% + 64px);margin-left:-32px;margin-right:-32px}
+.arc-track{gap:9px;padding-left:6px;padding-right:6px;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.28) 5%,#000 14%,#000 86%,rgba(0,0,0,.28) 95%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.28) 5%,#000 14%,#000 86%,rgba(0,0,0,.28) 95%,transparent 100%)}
+.arc-shell::before,.arc-shell::after{content:'';position:absolute;top:0;bottom:0;width:42px;z-index:4;pointer-events:none}
+.arc-shell::before{left:0;background:linear-gradient(90deg,var(--bg) 4%,rgba(248,248,247,.72) 40%,rgba(248,248,247,0) 100%)}
+.arc-shell::after{right:0;background:linear-gradient(270deg,var(--bg) 4%,rgba(248,248,247,.72) 40%,rgba(248,248,247,0) 100%)}
+@media(max-width:360px){.arc-shell{width:calc(100% + 52px);margin-left:-26px;margin-right:-26px}.arc-shell::before,.arc-shell::after{width:34px}.arc-track{gap:7px}}
+
+
+/* Premium animated banner transitions and CTA */
+.sof-banner-track{scroll-behavior:smooth;scroll-snap-stop:always}
+.sof-banner-slide{opacity:.72;transform:scale(.985);filter:saturate(.86);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1),filter .65s cubic-bezier(.22,1,.36,1)}
+.sof-banner-slide.is-active{opacity:1;transform:scale(1);filter:saturate(1)}
+.sof-banner-copy small,.sof-banner-copy h2,.sof-banner-copy p,.sof-banner-cta{opacity:0;transform:translateY(12px);transition:opacity .55s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.sof-banner-slide.is-active .sof-banner-copy small{opacity:.72;transform:none;transition-delay:.06s}
+.sof-banner-slide.is-active .sof-banner-copy h2{opacity:1;transform:none;transition-delay:.1s}
+.sof-banner-slide.is-active .sof-banner-copy p{opacity:.76;transform:none;transition-delay:.14s}
+.sof-banner-slide.is-active .sof-banner-cta{opacity:1;transform:none;transition-delay:.18s}
+.sof-banner-slide img{opacity:.5;transform:translateX(20px) scale(.93) rotate(1.5deg);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.sof-banner-slide.is-active img{opacity:1;transform:translateX(0) scale(1) rotate(0)}
+.sof-banner-slide:after{content:'';position:absolute;inset:-40% auto -40% -45%;width:32%;z-index:3;pointer-events:none;background:linear-gradient(90deg,transparent,#fff7,transparent);transform:skewX(-18deg) translateX(-220%);opacity:0}
+.sof-banner-slide.is-active:after{animation:sofBannerSheen .9s .18s cubic-bezier(.22,1,.36,1) both}
+@keyframes sofBannerSheen{0%{transform:skewX(-18deg) translateX(-220%);opacity:0}25%{opacity:.5}100%{transform:skewX(-18deg) translateX(520%);opacity:0}}
+.sof-banner-cta{appearance:none;border:0;min-height:29px;padding:0 11px 0 13px;border-radius:99px;background:#20211f;color:#fff;display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:9px;font-weight:800;letter-spacing:.1px;cursor:pointer;box-shadow:0 7px 16px #1112}
+.sof-banner-cta b{display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#ffffff21;font-size:12px;line-height:1;transition:transform .3s cubic-bezier(.22,1,.36,1),background .3s}
+.sof-banner-cta:hover b,.sof-banner-cta:focus-visible b{transform:translateX(3px);background:#ffffff35}
+.sof-banner-slide.is-active .sof-banner-cta:active{transform:scale(.96);transition-delay:0s}
+.tone-charcoal .sof-banner-cta{background:#ff7849;color:#181715}
+@media(prefers-reduced-motion:reduce){.sof-banner-track{scroll-behavior:auto}.sof-banner-slide,.sof-banner-copy small,.sof-banner-copy h2,.sof-banner-copy p,.sof-banner-cta,.sof-banner-slide img{transition:none!important}.sof-banner-slide:after{animation:none!important}}
+
+
+/* Shared favorites accessibility fix */
+.food>.heart{width:36px;height:36px;min-height:36px}
+
+/* Sof light theme — cart and orders visual language */
+.page-head{margin-bottom:24px}
+.page-head h1{
+  font-size:25px;
+  line-height:1.18;
+  font-weight:800;
+  letter-spacing:-1.05px;
+}
+.page-head .circle{
+  width:44px;
+  height:44px;
+  border-color:#e9e1d9;
+  background:#fffaf6;
+  box-shadow:0 6px 18px rgba(66,39,25,.06);
+}
+.cart-list{gap:12px}
+.cart-item{
+  padding:13px;
+  border:1px solid #f1e6de;
+  border-radius:19px;
+  background:#fffaf6;
+  box-shadow:0 8px 24px rgba(66,39,25,.055);
+}
+.cart-item img{
+  width:84px;
+  height:74px;
+  filter:drop-shadow(0 9px 7px rgba(70,40,21,.12));
+}
+.cart-details h3{
+  font-size:12px;
+  font-weight:750;
+  letter-spacing:-.2px;
+}
+.cart-details .price{
+  color:var(--orange);
+  font-size:17px;
+  font-weight:800;
+}
+.cart-item .qty button{
+  width:32px;
+  height:32px;
+  min-width:32px;
+  border:1px solid #f0e6df;
+  background:#fff;
+  color:var(--ink);
+  box-shadow:0 3px 10px rgba(55,31,20,.06);
+}
+.cart-item .qty button.plus{
+  border-color:var(--orange);
+  background:var(--orange);
+  color:#fff;
+  box-shadow:0 6px 15px rgba(255,120,73,.28);
+}
+.cart-item .qty button:active{transform:scale(.92)}
+.app:has(.cart-list) .panel{
+  border:1px solid #f1e6de;
+  border-radius:19px;
+  background:#fffaf6;
+  box-shadow:0 8px 24px rgba(66,39,25,.045);
+}
+.app:has(.cart-list) .panel h2{
+  font-size:14px;
+  font-weight:800;
+  letter-spacing:-.35px;
+}
+.app:has(.cart-list) .summary-row.total{
+  border-top-color:#eadbd0;
+  font-size:15px;
+}
+.app:has(.cart-list) .summary-row.total span:last-child{
+  color:var(--orange);
+  font-size:18px;
+  font-weight:800;
+}
+.app:has(.cart-list) .primary{
+  position:relative;
+  min-height:50px;
+  padding:15px 51px 15px 20px;
+  border-radius:28px;
+  background:#20211f;
+  color:#fff;
+  font-weight:800;
+  box-shadow:0 10px 22px rgba(32,33,31,.18);
+}
+.app:has(.cart-list) .primary:after{
+  content:'→';
+  position:absolute;
+  top:50%;
+  right:9px;
+  width:34px;
+  height:34px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:var(--orange);
+  color:#fff;
+  font-size:17px;
+  transform:translateY(-50%);
+}
+.app:has(.cart-list) .primary:active{transform:scale(.98)}
+.empty{
+  margin-top:8px;
+  padding:42px 22px 30px;
+  border:1px solid #f1e6de;
+  border-radius:22px;
+  background:#fffaf6;
+  box-shadow:0 10px 30px rgba(66,39,25,.05);
+}
+.empty>.icon-box{
+  width:74px;
+  height:74px;
+  border:0;
+  background:#ff784918;
+  color:var(--orange);
+}
+.empty>.icon-box svg{width:30px;height:30px}
+.empty h2{
+  margin:5px 0 8px;
+  font-size:23px;
+  line-height:1.2;
+  font-weight:800;
+  letter-spacing:-.8px;
+}
+.empty p{max-width:280px;margin:0 auto 22px}
+.empty .primary{
+  min-height:48px;
+  border-radius:27px;
+  background:#20211f;
+  color:#fff;
+  font-weight:800;
+  box-shadow:0 9px 21px rgba(32,33,31,.16);
+}
+.empty .primary:active{transform:scale(.98)}
+@media(max-width:360px){
+  .page-head h1{font-size:22px}
+  .cart-item{padding:11px}
+  .cart-item img{width:73px;height:65px}
+}
+
+/* Sof address map prototype */
+.location{max-width:250px}
+.location>span{min-width:0}
+.location strong{display:block;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.location strong span{color:var(--orange);font-size:10px}
+.address-dialog{padding:22px;border-radius:28px;background:#fffdfb;overflow:hidden}
+.address-dialog .sheet-head{margin-bottom:18px}
+.address-dialog .sheet-head h2{font-size:23px;font-weight:800;letter-spacing:-.8px}
+.address-kicker{display:block;color:var(--orange);font-size:8px;font-weight:800;letter-spacing:1.6px;margin-bottom:4px}
+.address-search{height:48px;display:flex;align-items:center;gap:10px;padding:0 14px;border:1px solid #eee4dc;border-radius:16px;background:#fff;color:#8f908b;box-shadow:0 7px 20px rgba(74,44,28,.055)}
+.address-search svg{width:18px;height:18px;flex:0 0 auto}
+.address-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:12px}
+.address-search input::placeholder{color:#a8a8a3}
+.address-map{position:relative;width:100%;height:310px;margin-top:12px;padding:0;overflow:hidden;border:1px solid #e8ded5;border-radius:21px;background:#eee9df;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);cursor:crosshair}
+.address-map:focus-visible{outline:3px solid #ffad8e;outline-offset:3px}
+.address-map:before{content:'';position:absolute;inset:0;background-image:linear-gradient(32deg,transparent 47%,rgba(255,255,255,.42) 48% 52%,transparent 53%),linear-gradient(122deg,transparent 48%,rgba(220,211,199,.45) 49% 51%,transparent 52%);background-size:70px 70px,95px 95px;opacity:.7}
+.map-park{position:absolute;left:-7%;top:8%;width:43%;height:36%;border-radius:48% 52% 43% 57%;background:#dce8d2;transform:rotate(-8deg)}
+.map-water{position:absolute;right:-17%;bottom:-10%;width:52%;height:35%;border-radius:50%;background:#d8e8e7;transform:rotate(-12deg)}
+.map-road{position:absolute;display:block;background:#fff;border:1px solid #e2dcd3;box-shadow:0 0 0 4px rgba(255,255,255,.34)}
+.road-one{left:-10%;top:48%;width:125%;height:17px;transform:rotate(-8deg)}
+.road-two{left:45%;top:-12%;width:16px;height:130%;transform:rotate(18deg)}
+.road-three{left:-12%;top:73%;width:92%;height:12px;transform:rotate(20deg)}
+.road-four{left:12%;top:-7%;width:12px;height:105%;transform:rotate(-21deg)}
+.map-building{position:absolute;border-radius:5px;background:#d5cabd;border:2px solid #eee7df;box-shadow:0 2px 4px rgba(63,48,35,.08)}
+.building-one{left:20%;top:50%;width:48px;height:28px;transform:rotate(-8deg)}
+.building-two{right:13%;top:22%;width:62px;height:34px;transform:rotate(12deg)}
+.building-three{left:16%;bottom:13%;width:72px;height:29px;transform:rotate(18deg)}
+.building-four{right:16%;bottom:18%;width:44px;height:42px;transform:rotate(-8deg)}
+.map-label{position:absolute;color:#7e7c75;font:600 8px/1.2 Manrope,sans-serif;white-space:nowrap;text-shadow:0 1px #fff}
+.label-one{left:29%;top:43%;transform:rotate(-8deg)}
+.label-two{right:5%;top:64%;transform:rotate(18deg)}
+.label-three{left:5%;top:19%;color:#66815d}
+.map-pin{position:absolute;z-index:5;display:grid;place-items:center;transform:translate(-50%,-82%);transition:left .25s cubic-bezier(.22,1,.36,1),top .25s cubic-bezier(.22,1,.36,1)}
+.map-pin b{width:42px;height:42px;display:grid;place-items:center;border:4px solid #fff;border-radius:50% 50% 50% 14px;background:var(--orange);color:#fff;box-shadow:0 10px 22px rgba(118,54,31,.28);transform:rotate(-45deg)}
+.map-pin svg{width:20px;height:20px;transform:rotate(45deg);stroke-width:2}
+.map-pin em{width:16px;height:6px;margin-top:5px;border-radius:50%;background:rgba(60,40,27,.16);filter:blur(2px)}
+.map-pin.placed b{animation:sofPinDrop .42s cubic-bezier(.2,.9,.3,1.35)}
+@keyframes sofPinDrop{0%{transform:translateY(-18px) rotate(-45deg);opacity:.25}100%{transform:translateY(0) rotate(-45deg);opacity:1}}
+.address-map-note{display:flex;align-items:center;gap:9px;padding:11px 3px 4px;color:#7f807a}
+.address-map-note p{margin:0;font-size:9px;line-height:1.45}
+.address-pulse{width:9px;height:9px;flex:0 0 auto;border-radius:50%;background:var(--orange);box-shadow:0 0 0 5px rgba(255,120,73,.13)}
+.address-confirm{min-height:50px;margin-top:12px;background:#20211f;box-shadow:0 10px 24px rgba(32,33,31,.17);font-weight:800}
+.address-confirm:active{transform:scale(.98)}
+.address-prototype-note{text-align:center;margin:10px 0 0;color:#a0a19c;font-size:8px}
+@media(max-width:360px){.address-dialog{padding:18px}.address-map{height:270px}.location{max-width:210px}.location strong{max-width:150px}}
+@media(prefers-reduced-motion:reduce){.map-pin{transition:none}.map-pin.placed b{animation:none}}
+
+/* Optional restaurant add-ons: translation and payment methods */
+.search .translate-menu-button{
+  flex:0 0 43px;
+  width:43px;
+  height:43px;
+  border:1px solid #f0dfd5;
+  background:#fff7f2;
+  color:var(--orange);
+}
+.search .translate-menu-button svg{width:19px;height:19px;stroke-width:1.8}
+.search .translate-menu-button:active{transform:scale(.94)}
+.translation-kicker{display:block;color:var(--orange);font-size:8px;font-weight:800;letter-spacing:1.3px;margin-bottom:4px}
+.translation-note{margin:12px 0 16px;color:#92938d;font-size:10px;line-height:1.6}
+.language-list{display:flex;flex-direction:column;gap:8px}
+.language-option{min-height:58px;width:100%;display:flex;align-items:center;gap:12px;padding:9px 12px;border:1px solid #eee7e1;border-radius:16px;background:#fffaf6;text-align:left}
+.language-option>b{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:#f0efeb;color:#6f716b;font-size:9px}
+.language-option>span{display:flex;flex-direction:column;gap:3px}
+.language-option strong{font-size:12px}
+.language-option small{color:#9a9b96;font-size:8px}
+.language-option>i{margin-left:auto;color:#969791}
+.language-option.active{border-color:#ffc7b2;background:#fff5ef}
+.language-option.active>b{background:var(--orange);color:#fff}
+.language-option.active>i{color:var(--orange)}
+.language-option.active svg{width:17px;height:17px}
+.payment-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.payment-card{min-width:0}
+.payment-card strong{white-space:nowrap}
+@media(max-width:360px){
+  .search{gap:6px}
+  .search .circle,.search .translate-menu-button{width:40px;height:40px;flex-basis:40px}
+  .payment-grid{gap:6px}
+  .payment-card{padding-left:5px;padding-right:5px}
+  .payment-card strong{font-size:8px}
+}
+
+/* Multi-branch prototype states */
+.branch-lead{margin:0 0 12px;color:#858680;font-size:10px;line-height:1.55}
+.prototype-branch-list{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.prototype-branch-card{width:100%;min-height:64px;display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #ece6df;border-radius:17px;background:#fffaf6;text-align:left}
+.prototype-branch-card.active{border-color:#ff9d78;box-shadow:0 0 0 2px rgba(255,120,73,.1);background:#fff6f0}
+.prototype-branch-icon{width:38px;height:38px;display:grid;place-items:center;flex:0 0 auto;border-radius:13px;background:#f1efeb;color:#7c7d78}
+.prototype-branch-card.active .prototype-branch-icon{background:var(--orange);color:#fff}
+.prototype-branch-card strong{display:block;font-size:11px;margin-bottom:4px}
+.prototype-branch-card small{display:block;color:#969791;font-size:8px}
+.branch-distance{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.branch-distance b{padding:4px 7px;border-radius:10px;background:#ff784918;color:var(--orange);font-size:7px}
+.branch-distance em{font-style:normal;color:#656760;font-size:9px;font-weight:750}
+.branch-map{position:relative;width:100%;height:245px;overflow:hidden;border:1px solid #e8ded5;border-radius:20px;background:#eee9df}
+.branch-map:before{content:'';position:absolute;inset:0;background-image:linear-gradient(32deg,transparent 47%,rgba(255,255,255,.42) 48% 52%,transparent 53%),linear-gradient(122deg,transparent 48%,rgba(220,211,199,.45) 49% 51%,transparent 52%);background-size:70px 70px,95px 95px;opacity:.7}
+.branch-map .map-park,.branch-map .map-water,.branch-map .map-road,.branch-map .map-building,.branch-map .map-label{pointer-events:none}
+.branch-pin{position:absolute;z-index:7;width:34px;height:34px;padding:0;border:3px solid #fff;border-radius:50% 50% 50% 12px;background:#777972;color:#fff;box-shadow:0 7px 15px rgba(65,45,31,.25);transform:translate(-50%,-70%) rotate(-45deg)}
+.branch-pin>span{display:grid;place-items:center;width:100%;height:100%;transform:rotate(45deg)}
+.branch-pin svg{width:16px;height:16px;stroke-width:2}
+.branch-pin em{position:absolute;left:50%;bottom:43px;min-width:max-content;padding:6px 9px;border-radius:10px;background:#20211f;color:#fff;font:700 8px/1.2 Manrope,sans-serif;box-shadow:0 6px 15px rgba(32,33,31,.16);opacity:0;pointer-events:none;transform:translateX(-50%) rotate(45deg) translateY(5px);transition:.2s}
+.branch-pin em:after{content:'';position:absolute;left:50%;bottom:-4px;width:8px;height:8px;background:#20211f;transform:translateX(-50%) rotate(45deg)}
+.branch-pin.active{background:var(--orange);z-index:9;box-shadow:0 8px 18px rgba(255,120,73,.34)}
+.branch-pin.active em{opacity:1;transform:translateX(-50%) rotate(45deg) translateY(0)}
+.branch-confirm{min-height:50px;margin-top:12px;background:#20211f;font-weight:800;box-shadow:0 9px 22px rgba(32,33,31,.16)}
+.auto-branch-result{text-align:center;padding:8px 10px 18px}
+.auto-branch-check{width:58px;height:58px;display:grid;place-items:center;margin:0 auto 13px;border-radius:50%;background:#ff784918;color:var(--orange)}
+.auto-branch-check svg{width:28px;height:28px;stroke-width:2}
+.auto-branch-result>small{display:block;color:var(--orange);font-size:7px;font-weight:800;letter-spacing:1.4px;margin-bottom:7px}
+.auto-branch-result h3{margin:0;font-size:24px;line-height:1.22;letter-spacing:-.8px}
+.auto-branch-result p{margin:9px 0 0;color:#8f908b;font-size:10px;line-height:1.55}
+.auto-branch-card{display:flex;align-items:center;gap:10px;padding:12px;margin-bottom:12px;border:1px solid #ffd2c1;border-radius:17px;background:#fff6f0}
+.auto-branch-card>span{width:36px;height:36px;display:grid;place-items:center;border-radius:12px;background:var(--orange);color:#fff}
+.auto-branch-card strong{display:block;font-size:10px;margin-bottom:4px}
+.auto-branch-card small{display:block;color:#92938d;font-size:8px}
+.auto-branch-card>b{margin-left:auto;padding:5px 8px;border-radius:10px;background:#ff784918;color:var(--orange);font-size:7px}
+@media(max-width:360px){.branch-map{height:220px}.prototype-branch-card{padding:8px}.auto-branch-result h3{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.branch-pin em{transition:none}}
+
+
+/* Saved customer data in checkout */
+.saved-checkout-details .section-heading{margin-bottom:14px}
+.saved-data-card{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #f0eee9}
+.saved-data-card.needs-data{color:#8e5b46}
+.saved-data-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:#fff1eb;color:var(--orange)}
+.saved-data-icon svg{width:20px;height:20px}
+.saved-data-card>div{min-width:0}
+.saved-data-card small{display:block;margin-bottom:3px;color:#aaa9a3;font-size:7px;font-weight:800;letter-spacing:1px}
+.saved-data-card strong{display:block;overflow:hidden;color:var(--ink);font-size:11px;line-height:1.35;text-overflow:ellipsis;white-space:nowrap}
+.saved-data-card p{margin:3px 0 0;color:#969791;font-size:8px;line-height:1.45}
+.saved-data-card>button{padding:7px 9px;border-radius:11px;background:#fff3ed;color:var(--orange);font-size:8px;font-weight:800}
+.saved-data-card>button:active{transform:scale(.95)}
+.delivery-details-button{width:100%;display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:10px;margin-top:12px;padding:11px;border:1px solid #eee6df;border-radius:15px;background:#fffaf6;text-align:left}
+.delivery-details-button>svg{width:18px;height:18px;margin:auto;color:var(--orange)}
+.delivery-details-button span{min-width:0}
+.delivery-details-button strong{display:block;font-size:10px}
+.delivery-details-button small{display:block;margin-top:3px;overflow:hidden;color:#989994;font-size:8px;text-overflow:ellipsis;white-space:nowrap}
+.delivery-details-button b{color:var(--orange);font-size:15px}
+.checkout-comment{margin-top:15px!important;padding-top:2px}
+.checkout-comment .textarea-shell{background:#fffdfb}
+.checkout-comment .textarea-shell textarea{min-height:76px}
+.address-type-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.address-type-grid label{position:relative}
+.address-type-grid input{position:absolute;opacity:0;pointer-events:none}
+.address-type-grid span{min-height:44px;display:grid;place-items:center;border:1px solid #e8e6e1;border-radius:14px;background:#fafaf8;color:#858680;font-size:10px;font-weight:700}
+.address-type-grid input:checked+span{border-color:#ffad8e;background:#fff2ec;color:var(--orange);box-shadow:0 0 0 2px #ff784912}
+.delivery-detail-fields{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.delivery-detail-fields .field{margin:8px 0}
+.leave-at-door{display:flex;align-items:center;gap:9px;margin-top:12px;font-size:10px;font-weight:700}
+.leave-at-door input{position:absolute;opacity:0}
+.leave-at-door>span{width:22px;height:22px;display:grid;place-items:center;border:1px solid #dddcd7;border-radius:7px;background:#fafaf8;color:transparent}
+.leave-at-door input:checked+span{border-color:var(--orange);background:var(--orange);color:#fff}
+.leave-at-door svg{width:13px;height:13px}
+@media(max-width:360px){.saved-data-card{grid-template-columns:36px minmax(0,1fr) auto;gap:8px}.saved-data-icon{width:36px;height:36px}.saved-data-card>button{padding:6px}.delivery-detail-fields{gap:0 7px}}
+
+
+/* Glisse liquid-glass favorite buttons */
+.glisse-favorite-host{position:absolute;top:9px;right:9px;width:36px;height:36px;display:block;z-index:4;border:1px solid rgba(255,255,255,.72);border-radius:50%;box-shadow:0 5px 14px rgba(32,33,31,.16),inset 0 1px 0 rgba(255,255,255,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.glisse-favorite-host>.favorite-glass,.glisse-favorite-host>.favorite-glass>div{width:100%;height:100%;border-radius:50%}
+.glisse-favorite-host .heart{position:relative;inset:auto;width:100%;height:100%;min-height:36px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:transparent;color:#7d7e79;z-index:1}
+.glisse-favorite-host .heart svg{width:17px;height:17px;filter:drop-shadow(0 1px 2px rgba(255,255,255,.7))}
+.glisse-favorite-host .heart.on{color:var(--orange)}
+.glisse-favorite-host .heart.on svg{fill:var(--orange);stroke:var(--orange);filter:drop-shadow(0 2px 5px rgba(255,120,73,.28))}
+.glisse-favorite-host:active{transform:scale(.94)}
+.glisse-favorite-host:focus-within{outline:3px solid #ffad8e;outline-offset:3px}
+.glisse-favorite-host .heart:focus-visible{outline:0}
+@media(prefers-reduced-motion:reduce){.glisse-favorite-host{transition:none}}
+
+
+/* Printed receipt success */
+.receipt-success{min-height:calc(100dvh - 150px);padding:18px 12px 110px;text-align:center;overflow:hidden}
+.receipt-printer{position:relative;width:min(100%,370px);margin:4px auto 0;padding-top:32px;filter:drop-shadow(0 18px 26px rgba(35,28,22,.13))}
+.printer-top{position:absolute;top:0;left:5%;right:5%;height:42px;border-radius:19px 19px 8px 8px;background:linear-gradient(180deg,#3a3733 0%,#191817 58%,#090909 100%);z-index:4;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 5px 12px rgba(0,0,0,.2)}
+.printer-top:before{content:"";position:absolute;left:8%;right:8%;top:8px;height:7px;border-radius:99px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent)}
+.printer-top i{position:absolute;width:8px;height:8px;right:22px;bottom:10px;border-radius:50%;background:#ff7849;box-shadow:0 0 10px rgba(255,120,73,.8)}
+.printer-slot{position:absolute;top:34px;left:11%;right:11%;height:12px;border-radius:0 0 12px 12px;background:#030303;z-index:5;box-shadow:inset 0 3px 5px #000}
+.receipt-window{position:relative;width:84%;height:470px;margin:0 auto;overflow:hidden;z-index:2}
+.printed-receipt{position:relative;width:100%;min-height:444px;padding:25px 22px 30px;background:#fffdf8;color:#24211d;text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;transform:translateY(-96%);animation:sofReceiptPrint 2.8s cubic-bezier(.22,.75,.22,1) .25s forwards;box-shadow:0 12px 30px rgba(57,43,29,.12)}
+.printed-receipt:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background-image:repeating-linear-gradient(0deg,rgba(78,60,40,.025) 0 1px,transparent 1px 4px)}
+.printed-receipt:after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:9px;background:linear-gradient(135deg,transparent 6px,#fffdf8 0) 0 0/12px 12px repeat-x}
+.receipt-brand{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.receipt-brand>div:first-child{min-width:0}
+.receipt-brand strong{display:block;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:800 17px/1.2 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;letter-spacing:.02em}
+.receipt-brand small{display:block;margin-top:5px;color:#777068;font-size:8px;letter-spacing:.16em}
+.receipt-logo{width:52px;height:52px;display:grid;place-items:center;flex:0 0 52px;border:1px solid #ded8ce;border-radius:14px;overflow:hidden;background:#fff}
+.receipt-logo img{width:100%;height:100%;object-fit:contain;padding:5px}
+.receipt-logo span{font:800 12px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;letter-spacing:.08em}
+.receipt-paid{display:flex;align-items:center;gap:12px;margin:22px 0 15px;padding:14px;border-radius:13px;background:#f4efe6}
+.receipt-paid>span{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:var(--orange);color:#fff}
+.receipt-paid svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4}
+.receipt-paid small,.receipt-paid strong{display:block}
+.receipt-paid small{font-size:8px;letter-spacing:.13em;color:#777068}
+.receipt-paid strong{margin-top:3px;font-size:20px;letter-spacing:-.04em}
+.receipt-meta{display:flex;justify-content:space-between;gap:12px;color:#777068;font-size:8px;line-height:1.5}
+.receipt-rule{height:1px;margin:15px 0;background:repeating-linear-gradient(90deg,#8a837b 0 5px,transparent 5px 9px)}
+.receipt-lines{display:grid;gap:10px}
+.receipt-line{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;font-size:9px;line-height:1.45}
+.receipt-line span{min-width:0}
+.receipt-line strong{flex:0 0 auto;font-size:9px}
+.receipt-total{font-size:11px;font-weight:800}
+.receipt-total strong{font-size:14px}
+.receipt-method{margin-top:8px;color:#6d675f}
+.printed-receipt footer{display:grid;justify-items:center;margin-top:20px;text-align:center}
+.printed-receipt footer>strong{font-size:11px}
+.printed-receipt footer>small{max-width:230px;margin-top:5px;color:#777068;font-size:8px;line-height:1.5}
+.printed-receipt footer>span{margin-top:5px;color:#777068;font-size:7px;letter-spacing:.12em}
+.receipt-barcode{width:126px;height:27px;margin-top:13px;background:repeating-linear-gradient(90deg,#211f1c 0 2px,transparent 2px 4px,#211f1c 4px 5px,transparent 5px 8px,#211f1c 8px 11px,transparent 11px 13px)}
+.printer-bottom{position:absolute;left:4%;right:4%;top:38px;height:20px;border-radius:5px 5px 15px 15px;background:linear-gradient(180deg,#242220,#111 80%);z-index:1}
+.receipt-success-copy{position:relative;margin:-4px auto 0;z-index:6}
+.success-check{width:42px;height:42px;display:grid;place-items:center;margin:0 auto 12px;border-radius:50%;background:#242320;color:#fff;box-shadow:0 7px 18px rgba(35,34,32,.18);animation:sofReceiptCheck .45s ease-out 2.8s both}
+.success-check svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.3}
+.receipt-success-copy h1{margin:0;font-size:27px;letter-spacing:-.8px}
+.receipt-success-copy p{margin:7px 0 18px;color:#858680;font-size:11px}
+.receipt-success-copy .primary{width:min(100%,310px);margin:auto}
+@keyframes sofReceiptPrint{0%{transform:translateY(-96%)}18%{transform:translateY(-83%)}32%{transform:translateY(-68%)}48%{transform:translateY(-53%)}64%{transform:translateY(-37%)}80%{transform:translateY(-20%)}100%{transform:translateY(0)}}
+@keyframes sofReceiptCheck{from{opacity:0;transform:scale(.65)}to{opacity:1;transform:scale(1)}}
+@media(max-width:360px){.receipt-window{height:448px}.printed-receipt{padding:22px 18px 27px}.receipt-brand strong{max-width:175px}.receipt-success{padding-inline:4px}}
+@media(prefers-reduced-motion:reduce){.printed-receipt{transform:none;animation:none}.success-check{animation:none}}
+
+
+/* Checkout extras inspired by Ozon Fresh */
+.checkout-option-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;text-align:left}
+.checkout-option-head h2{margin:0;font-size:14px!important}
+.checkout-option-head p{margin:4px 0 0;color:#999a95;font-size:8px;line-height:1.4}
+.checkout-option-head>span{width:28px;height:28px;display:grid;place-items:center;flex:0 0 28px;border-radius:50%;background:#f0f1ed;color:#858680;font-size:13px;font-weight:800}
+.checkout-tips{overflow:hidden}
+.tip-scroll{display:flex;gap:8px;margin:14px -20px 0 0;padding:0 20px 3px 4px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+.tip-scroll::-webkit-scrollbar{display:none}
+.tip-choice{position:relative;flex:0 0 auto;scroll-snap-align:start}
+.tip-choice input{position:absolute;opacity:0;pointer-events:none}
+.tip-choice span{min-width:82px;height:40px;display:grid;place-items:center;padding:0 14px;border:1px solid #e1e3dc;border-radius:13px;background:#fafbf8;color:#4b4d48;font-size:9px;font-weight:700;white-space:nowrap}
+.tip-choice input:checked+span{border-color:var(--orange);background:#fff5f0;color:#cf5c34;box-shadow:0 0 0 2px rgba(255,120,73,.08)}
+.tip-custom{flex:0 0 130px;height:40px;display:flex;align-items:center;gap:4px;padding:0 12px;border:1px solid #e1e3dc;border-radius:13px;background:#fafbf8;color:#4b4d48;scroll-snap-align:start}
+.tip-custom input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:9px;font-weight:700;padding:0}
+.tip-custom input::placeholder{color:#777973;opacity:1}
+.tip-custom span{flex:0 0 auto;color:#8f918b;font-size:10px;font-weight:800}
+.tip-custom:focus-within,.tip-custom.selected{border-color:var(--orange);background:#fff5f0;box-shadow:0 0 0 2px rgba(255,120,73,.08)}
+.tip-custom:focus-within span,.tip-custom.selected span{color:#cf5c34}
+.tip-custom input::-webkit-outer-spin-button,.tip-custom input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.tip-custom input[type=number]{-moz-appearance:textfield}
+.promo-input{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:14px}
+.promo-input input{width:100%;min-width:0;height:44px;border:1px solid #e1e3dc;border-radius:13px;background:#fafbf8;padding:0 13px;font-size:10px;outline:0}
+.promo-input input:focus{border-color:#ff9b77;box-shadow:0 0 0 3px rgba(255,120,73,.1)}
+.promo-input button{min-width:88px;border:0;border-radius:13px;background:#242522;color:#fff;padding:0 13px;font-size:9px;font-weight:750}
+.tip-summary[hidden]{display:none!important}
+@media(max-width:360px){.payment-card{min-width:140px;flex-basis:140px}.promo-input button{min-width:78px;padding-inline:10px}.tip-choice span{min-width:76px}}
+
+
+/* Official SBP brand mark stays multicolor and is never recolored by the selected state. */
+.payment-card>.payment-method-icon.payment-brand-logo{background:#fff;border:1px solid #eceee8;overflow:hidden}
+.payment-card>.payment-method-icon.payment-brand-logo img{display:block;width:27px;height:27px;object-fit:contain}
+.payment-card:has(input:checked)>.payment-method-icon.payment-brand-logo{background:#fff;color:initial}
+.checkout-option-head>span svg{width:16px;height:16px;stroke-width:1.8}
+
+
+/* Payment status flow */
+.app:has(.payment-stage) .bottom-nav,.app:has(.payment-result) .bottom-nav,.app:has(.receipt-success) .bottom-nav{display:none}
+.payment-stage,.payment-result{min-height:calc(100dvh - 120px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 4px 44px;text-align:center}
+.payment-back{align-self:flex-start;margin-bottom:26px}
+.payment-provider-mark{width:68px;height:68px;display:grid;place-items:center;border-radius:23px;background:#20211f;color:#fff;box-shadow:0 12px 30px rgba(32,33,31,.18)}
+.payment-provider-mark svg{width:29px;height:29px;stroke-width:1.8}
+.payment-provider-mark.sbp{background:#fff;border:1px solid #eceee8}
+.payment-provider-mark.sbp img{width:44px;height:44px;object-fit:contain}
+.payment-stage>small,.payment-result>small{margin-top:18px;color:var(--orange);font-size:8px;font-weight:800;letter-spacing:1.5px}
+.payment-stage h1,.payment-result h1{margin:8px 0 0;font-size:25px;line-height:1.2;letter-spacing:-.8px}
+.payment-stage>p,.payment-result>p{max-width:310px;margin:10px auto 0;color:#92938d;font-size:10px;line-height:1.65}
+.payment-card-preview{width:min(100%,310px);height:134px;margin:24px 0 17px;padding:22px;border-radius:23px;background:linear-gradient(145deg,#292a27,#111210);color:#fff;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;text-align:left;box-shadow:0 17px 35px rgba(32,33,31,.18)}
+.payment-card-preview span{font-size:16px;font-weight:750;letter-spacing:1.5px}
+.payment-card-preview small{margin-top:8px;color:#b9bab5;font-size:7px;letter-spacing:1.3px}
+.payment-qr{width:148px;height:148px;margin:24px 0 17px;padding:13px;border:10px solid #fff;border-radius:20px;background:repeating-conic-gradient(#20211f 0 25%,transparent 0 50%) 0 0/18px 18px;box-shadow:0 10px 30px rgba(32,33,31,.12),0 0 0 1px #eceee8;position:relative;overflow:hidden}
+.payment-qr:after{content:'СБП';position:absolute;inset:49px 36px;display:grid;place-items:center;border-radius:10px;background:#fff;color:#20211f;font-size:10px;font-weight:900;box-shadow:0 0 0 5px #fff}
+.payment-amount{width:min(100%,310px);display:flex;align-items:center;justify-content:space-between;margin:0 0 13px;padding:14px 2px;border-bottom:1px solid #e6e7e2}
+.payment-amount span{color:#8d8f88;font-size:10px}
+.payment-amount strong{font-size:20px;letter-spacing:-.5px}
+.payment-confirm{width:min(100%,310px);min-height:50px;margin-top:2px}
+.payment-cancel{margin-top:13px;padding:8px 14px;background:transparent;color:#858680;font-size:9px;font-weight:700}
+.payment-prototype-note{font-size:8px!important;color:#b0b1ac!important;margin-top:17px!important}
+.payment-result>span{width:72px;height:72px;display:grid;place-items:center;border-radius:24px;background:#fff0eb;color:var(--orange)}
+.payment-result>span svg{width:31px;height:31px;stroke-width:2}
+.payment-result .primary{width:min(100%,310px);margin-top:25px}
+.receipt-paid.awaiting{background:#f5f1e9}
+.receipt-paid.awaiting>span{background:#2f302d;color:#fff}
+.receipt-awaiting-note{margin:13px 0 0;padding:10px;border:1px dashed #cfc7ba;border-radius:10px;color:#6e685f;text-align:center;font-size:8px;font-weight:800;letter-spacing:.08em}
+.receipt-success.is-awaiting .success-check{background:#2f302d}
+@media(max-width:360px){.payment-stage h1,.payment-result h1{font-size:22px}.payment-card-preview{height:124px}.payment-qr{width:136px;height:136px}}
+
+.demo-status{position:sticky;top:0;z-index:35;margin:0 -20px 8px;padding:9px 18px;background:#242522;color:#fff;text-align:center;font-size:9px;font-weight:750;letter-spacing:.1px}
+.demo-fab{position:fixed;right:max(16px,calc(50vw - 420px));top:50%;z-index:80;width:40px;height:40px;border:0;border-radius:50%;background:#20211f;color:#fff;font-size:17px;box-shadow:0 8px 20px rgba(32,33,31,.22);cursor:pointer}
+.demo-scrim{position:fixed;inset:0;z-index:90;border:0;background:rgba(21,22,20,.34);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .2s}
+.demo-scrim.show{opacity:1;pointer-events:auto}
+.demo-drawer{position:fixed;top:0;right:0;bottom:0;z-index:100;width:min(88vw,350px);padding:22px;background:#fff;color:#20211f;box-shadow:-20px 0 50px rgba(25,25,23,.18);overflow:auto;transform:translateX(105%);transition:transform .24s ease}
+.demo-drawer.open{transform:none}
+.demo-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.demo-drawer-head small{display:block;color:var(--orange);font-size:8px;font-weight:850;letter-spacing:1.3px}.demo-drawer-head h2{margin:4px 0 0;font-size:21px}.demo-drawer-head button{width:38px;height:38px;border:1px solid #e9e9e5;border-radius:50%;background:#fafaf8}
+.demo-drawer section{padding:17px 0;border-top:1px solid #ecece8}.demo-drawer section h3{margin:0 0 8px;color:#969791;font-size:8px;letter-spacing:1.2px;text-transform:uppercase}
+.demo-switch-row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:57px;cursor:pointer}.demo-switch-row span strong{display:block;font-size:11px}.demo-switch-row span small{display:block;margin-top:4px;color:#9a9b96;font-size:8px}.demo-switch-row input{position:absolute;opacity:0;pointer-events:none}.demo-switch-row i{position:relative;flex:0 0 42px;height:25px;border-radius:99px;background:#ddded9;transition:.18s}.demo-switch-row i:after{content:"";position:absolute;top:3px;left:3px;width:19px;height:19px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.15);transition:.18s}.demo-switch-row input:checked+i{background:var(--orange)}.demo-switch-row input:checked+i:after{transform:translateX(17px)}.demo-switch-row input:focus-visible+i{outline:3px solid rgba(240,113,70,.25);outline-offset:2px}
+.demo-proof{padding:13px;border-radius:14px;background:#f6f6f3;color:#858680;font-size:9px;line-height:1.65}.demo-proof b{color:#20211f}.demo-reset{width:100%;min-height:46px;margin-top:14px;border:0;border-radius:23px;background:#20211f;color:#fff;font-size:10px;font-weight:800}
+body.demo-dark{background:#121310;color:#f5f3ee}body.demo-dark .app{background:#1c1d1a;color:#f5f3ee}body.demo-dark header,body.demo-dark .food,body.demo-dark .panel,body.demo-dark .cart-item{background:#242521;border-color:#343530}body.demo-dark .search label,body.demo-dark .circle,body.demo-dark .qty button:not(.plus){background:#30312d;color:#f5f3ee;border-color:#3c3d38}body.demo-dark .intro span,body.demo-dark .weight,body.demo-dark .subtle{color:#a6a7a1}
+@media(max-width:720px){.demo-fab{right:8px;top:48%;width:38px;height:38px}.demo-drawer{border-radius:24px 0 0 24px}}
+@media(prefers-reduced-motion:reduce){.demo-drawer,.demo-scrim,.demo-switch-row i,.demo-switch-row i:after{transition:none}}
+
+  </style>
+</head>
+<body>
+  <div class="desktop-note"><a href="#" class="brand">СОФ<span>ЧАЙХАНА</span></a><h1>Вкус дома.<br>В вашем ритме.</h1><p>Меню, любимые блюда и удобный заказ.<br>Всё самое нужное — под рукой.</p><div class="design-tags"><span>Меню</span><span>Корзина</span><span>Оформление</span></div><small>Интерактивный прототип · Заказы не отправляются</small></div>
+  <div class="app">
+    <div id="demoStatus" class="demo-status" hidden></div>
+    <header><button class="location" id="branchButton"><span class="icon-box" data-icon="pin"></span><span><small>Ваш адрес</small><strong id="branchLabel">Укажите адрес доставки <span>⌄</span></strong></span></button><div class="header-actions"><button class="circle" id="notificationButton" aria-label="Уведомления" onclick="toast('Пока нет уведомлений')"><i data-icon="bell"></i></button><button class="circle" id="headerCart" aria-label="Открыть корзину"><i data-icon="bag"></i><b id="cartBadge" hidden>0</b></button></div></header>
+    <main id="view"></main><nav id="nav" aria-label="Основная навигация"></nav>
+  </div>
+  <dialog id="branchDialog" class="address-dialog"><div class="sheet-head"><div><small class="address-kicker">ДОСТАВКА</small><h2>Укажите адрес</h2></div><button class="circle" onclick="this.closest('dialog').close()" aria-label="Закрыть">✕</button></div><div id="branchOptions"><p class="muted">Открываем карту…</p></div></dialog>
+  <dialog id="productDialog"></dialog><dialog id="accountDialog"></dialog><div id="toast" role="status"></div>
+  <div id="demoControls"></div>
+  <script>
+// Premium outline icons: Tabler Icons (MIT), vendored inline for the static guest menu.
+const icons={"bell":"<path d=\"M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6\" /> <path d=\"M9 17v1a3 3 0 0 0 6 0v-1\" />","pin":"<path d=\"M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" /> <path d=\"M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0\" />","bag":"<path d=\"M6.331 8h11.339a2 2 0 0 1 1.977 2.304l-1.255 8.152a3 3 0 0 1 -2.966 2.544h-6.852a3 3 0 0 1 -2.965 -2.544l-1.255 -8.152a2 2 0 0 1 1.977 -2.304\" /> <path d=\"M9 11v-5a3 3 0 0 1 6 0v5\" />","home":"<path d=\"M5 12l-2 0l9 -9l9 9l-2 0\" /> <path d=\"M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7\" /> <path d=\"M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6\" />","heart":"<path d=\"M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572\" />","orders":"<path d=\"M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2\" /> <path d=\"M14 8h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5m2 0v1.5m0 -9v1.5\" />","user":"<path d=\"M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0\" /> <path d=\"M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2\" />","search":"<path d=\"M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\" /> <path d=\"M21 21l-6 -6\" />","filter":"<path d=\"M12 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M4 6l8 0\" /> <path d=\"M16 6l4 0\" /> <path d=\"M6 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M4 12l2 0\" /> <path d=\"M10 12l10 0\" /> <path d=\"M15 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M4 18l11 0\" /> <path d=\"M19 18l1 0\" />","back":"<path d=\"M5 12l14 0\" /> <path d=\"M5 12l6 6\" /> <path d=\"M5 12l6 -6\" />","check":"<path d=\"M5 12l5 5l10 -10\" />","delivery":"<path d=\"M5 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M15 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M5 17h-2v-4m-1 -8h11v12m-4 0h6m4 0h2v-6h-8m0 -5h5l3 5\" /> <path d=\"M3 9l4 0\" />","pickup":"<path d=\"M3 21l18 0\" /> <path d=\"M3 7v1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1h-18l2 -4h14l2 4\" /> <path d=\"M5 21l0 -10.15\" /> <path d=\"M19 21l0 -10.15\" /> <path d=\"M9 21v-4a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v4\" />","table":"<path d=\"M7 4v17m-3 -17v3a3 3 0 1 0 6 0v-3\" /> <path d=\"M14 8a3 4 0 1 0 6 0a3 4 0 1 0 -6 0\" /> <path d=\"M17 12v9\" />","person":"<path d=\"M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0\" /> <path d=\"M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2\" />","phone":"<path d=\"M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2\" />","card":"<path d=\"M3 8a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3l0 -8\" /> <path d=\"M3 10l18 0\" /> <path d=\"M7 15l.01 0\" /> <path d=\"M11 15l2 0\" />","cash":"<path d=\"M7 15h-3a1 1 0 0 1 -1 -1v-8a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v3\" /> <path d=\"M7 10a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1l0 -8\" /> <path d=\"M12 14a2 2 0 1 0 4 0a2 2 0 0 0 -4 0\" />","translate":"<path d=\"M9 6.371c0 4.418 -2.239 6.629 -5 6.629\" /> <path d=\"M4 6.371h7\" /> <path d=\"M5 9c0 2.144 2.252 3.908 6 4\" /> <path d=\"M12 20l4 -9l4 9\" /> <path d=\"M19.1 18h-6.2\" /> <path d=\"M6.694 3l.793 .582\" />","note":"<path d=\"M5 5a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2l0 -14\" /> <path d=\"M9 7l6 0\" /> <path d=\"M9 11l6 0\" /> <path d=\"M9 15l4 0\" />","close":"<path d=\"M18 6l-12 12\" /> <path d=\"M6 6l12 12\" />","next":"<path d=\"M9 6l6 6l-6 6\" />","percent":"<path d=\"M16 17a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M6 7a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M6 18l12 -12\" />"};
+const svg=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${icons[n]||icons.bag}</svg>`;
+function foodImage(item){if(item.imageUrl)return item.imageUrl;if(item.image)return 'https://sof-cafe-preview-ky493msw5-mansoors-projects-093e8076.vercel.app/assets/'+item.image+'-cutout.webp';return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="240" height="180"><circle cx="120" cy="90" r="56" fill="#eeefe7"/><circle cx="120" cy="90" r="40" fill="none" stroke="#cdd1c3" stroke-width="3"/></svg>');}
+let dishes=[{id:'plov',name:'Плов',price:450,weight:'450 г',category:'Горячее',image:'plov',desc:'Классика нашего меню. Состав блюда уточняется перед запуском.'},{id:'kazan',name:'Казан-кебаб из говядины',price:550,weight:'400 г',category:'Горячее',image:'kazan',desc:'Говядина с картофелем. Полный состав уточняется перед запуском.'},{id:'shurpa',name:'Шурпа из говядины',price:400,weight:'450 г',category:'Супы',image:'shurpa',desc:'Порция 450 г, мясо 120 г. Полный состав уточняется.'},{id:'roast',name:'Жаркое из говядины',price:500,weight:'450 г',category:'Горячее',image:'roast',desc:'Горячее блюдо из говядины. Полный состав уточняется.'},{id:'fatir',name:'Фатир-шурпа',price:500,weight:'600 г',category:'Супы',image:'fatir',desc:'Большая порция любимого супа. Полный состав уточняется.'},{id:'lamb',name:'Казан-кебаб из баранины',price:600,weight:'400 г',category:'Горячее',desc:'Баранина с картофелем. Полный состав уточняется.'}];
+let products=[];
+const allItems=()=>[...dishes,...products];
+const defaultBanners=[
+{id:'family',eyebrow:'Вкусно вместе',title:'Семейный обед',text:'Любимые блюда для всей семьи',badge:'Открыть плов',image:'plov',tone:'orange',actionType:'product',actionValue:'plov'},
+{id:'hot',eyebrow:'Горячее меню',title:'С пылу с жару',text:'Сытные блюда из мяса и картофеля',badge:'Смотреть горячее',image:'kazan',tone:'charcoal',actionType:'category',actionValue:'Горячее'},
+{id:'soup',eyebrow:'Каждый день',title:'Домашние супы',text:'Согревающий вкус и щедрые порции',badge:'Смотреть супы',image:'shurpa',tone:'cream',actionType:'category',actionValue:'Супы'}
+];
+let promoIndex=0,promoController=null;
+const state={page:'menu',category:'Все',mode:'Кафе',query:'',cart:{},favorites:[],branch:false,fulfillment:'Доставка',tip:0,promoCode:'',promoDiscount:0};
+const onlinePaymentIds=['card','sbp'];
+
+// In production these add-on flags are supplied by the restaurant admin/backend.
+let showMenuTranslation=true;
+let enabledPaymentMethods=['card','sbp','cash','terminal'];
+let showCourierTips=true;
+let lastOrder=null;
+let demoFlags={delivery:true,onlinePayment:true,sbp:true,languages:['ru','en','uz'],theme:'light',restaurantOpen:true,networkOnline:true};
+
+// Preview-only overrides let us display both enabled and disabled states without changing backend data.
+const addOnPreviewParams=new URLSearchParams(location.search);
+if(addOnPreviewParams.get('translation')==='off')showMenuTranslation=false;
+const paymentPreviewOverride=addOnPreviewParams.has('payments');
+if(paymentPreviewOverride){
+  enabledPaymentMethods=addOnPreviewParams.get('payments').split(',').filter(Boolean);
+}
+const courierTipsPreviewOverride=addOnPreviewParams.has('tips');
+if(courierTipsPreviewOverride)showCourierTips=addOnPreviewParams.get('tips')==='on';
+try{const v=JSON.parse(localStorage.getItem('sof-prototype')||'{}');state.cart=v.cart||{};state.favorites=v.favorites||[]}catch{}
+// Preview-only checkout data. In production these values come from the signed-in customer profile.
+const previewParams=new URLSearchParams(location.search);
+const paymentShouldFail=previewParams.get('paymentResult')==='fail';
+const checkoutPreview=previewParams.get('checkoutDemo')==='saved';
+const receiptPreview=previewParams.get('receiptDemo')==='paid';
+const checkoutModePreview=previewParams.get('checkoutMode');
+if(checkoutPreview){state.cart={plov:1,kazan:1};state.page='checkout'}
+if(checkoutModePreview==='table'||checkoutModePreview==='pickup'){state.cart={plov:1,kazan:1};state.page='checkout';state.fulfillment=checkoutModePreview==='table'?'За столом':'Самовывоз'}
+if(receiptPreview){state.cart={plov:1,kazan:1};state.page='success';lastOrder={number:'024681',paymentId:'card',payment:'Онлайн-картой',paid:true,paymentStatus:'paid',createdAt:new Date(),total:1000};}
+let deliveryDetails={type:'apartment',flat:'',entrance:'',floor:'',intercom:'',leaveAtDoor:false};
+try{Object.assign(deliveryDetails,JSON.parse(localStorage.getItem('sof-delivery-details')||'{}'))}catch{}
+if(checkoutPreview&&!deliveryDetails.flat)Object.assign(deliveryDetails,{type:'apartment',flat:'45',entrance:'2',floor:'7',intercom:'45'});
+const money=v=>new Intl.NumberFormat('ru-RU').format(v)+' ₽';const qty=id=>state.cart[id]||0;const total=()=>allItems().reduce((s,p)=>s+p.price*qty(p.id),0);const discount=()=>state.promoCode==='SOF10'?Math.round(total()*.1):state.promoCode==='WELCOME200'?Math.min(200,total()):0;const count=()=>Object.values(state.cart).reduce((a,b)=>a+b,0);const safe=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function hydrate(){document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=svg(e.dataset.icon))}function persist(){localStorage.setItem('sof-prototype',JSON.stringify({cart:state.cart,favorites:state.favorites}))}function toast(t){const e=document.querySelector('#toast');e.textContent=t;e.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>e.classList.remove('show'),2800)}
+function change(id,delta){if(delta>0&&(!demoFlags.restaurantOpen||!demoFlags.networkOnline)){toast(!demoFlags.networkOnline?'Нет соединения':'Ресторан сейчас закрыт');return}const dish=allItems().find(d=>d.id===id);if(!dish||delta>0&&dish.available===false){toast('Позиция сейчас недоступна');return}if(delta>0&&dish.stock!=null&&qty(id)+delta>dish.stock){toast('Указанный остаток меньше выбранного количества');return}state.cart[id]=Math.max(0,qty(id)+delta);if(!qty(id))delete state.cart[id];persist();render();if(document.querySelector('#productDialog').open)showProduct(id)}
+function favorite(id){state.favorites=state.favorites.includes(id)?state.favorites.filter(x=>x!==id):[...state.favorites,id];persist();render()}
+function counter(p){if(p.available===false)return '<span class="sold-out">Нет в наличии</span>';return `<div class="qty">${qty(p.id)?`<button data-delta="-1" data-id="${p.id}" aria-label="Убрать одну единицу">−</button><span>${qty(p.id)}</span>`:''}<button class="plus" data-delta="1" data-id="${p.id}" aria-label="Добавить ${safe(p.name)}">+</button></div>`}
+function originalCard(p){return `<article class="food" data-glisse-backdrop><button class="heart ${state.favorites.includes(p.id)?'on':''}" data-favorite="${p.id}" aria-label="В избранное" aria-pressed="${state.favorites.includes(p.id)}">${svg('heart')}</button><div class="photo" data-product="${p.id}" role="button" tabindex="0" aria-label="Подробнее: ${safe(p.name)}"><img src="${foodImage(p)}" alt="${safe(p.name)}" loading="lazy"></div><h3 data-product="${p.id}">${safe(p.name)}</h3><p class="weight">${safe(p.weight)}</p><div class="price-row"><span class="price">${p.price}<em>₽</em></span>${counter(p)}</div></article>`}
+function pageHead(title){return `<div class="page-head"><button class="circle" data-page="menu" aria-label="Назад к меню">${svg('back')}</button><h1>${title}</h1><span style="width:39px"></span></div>`}
+function originalMenu(){let filtered=dishes.filter(p=>(state.category==='Все'||p.category===state.category)&&p.name.toLowerCase().includes(state.query.toLowerCase()));return `<h1 class="intro">Голодны? <span>Вам в «Соф».</span></h1><div class="modes"><button data-mode="Кафе" class="${state.mode==='Кафе'?'active':''}">Кафе</button><button data-mode="Продукты" class="${state.mode==='Продукты'?'active':''}">Продукты</button></div>${state.mode==='Продукты'?'<div class="empty-shop"><span class="muted">СОФ · МАГАЗИН</span><h2>Всё для<br>вкусного дома.</h2><p>Здесь появится каталог продуктов.<br>Ассортимент и цены добавим перед запуском.</p><button class="primary" data-mode="Кафе">Посмотреть меню кафе</button></div>':`<div class="search"><label>${svg('search')}<input id="search" placeholder="Найти любимое блюдо" value="${safe(state.query)}" aria-label="Поиск блюд"></label><button class="circle" id="filterButton" aria-label="Показать все блюда">${svg('filter')}</button></div><div class="categories">${[['Все','plov'],['Горячее','kazan'],['Супы','shurpa']].map(([name,img])=>`<button class="category ${state.category===name?'active':''}" data-category="${name}"><img src="assets/${img}.png" alt="">${name}</button>`).join('')}</div><div class="section-title"><h2>${state.query?'Результаты поиска':state.category==='Все'?'Выбирайте любимое':state.category}</h2><small>${filtered.length} блюд</small></div><div class="grid">${filtered.map(card).join('')||'<p class="no-results">Блюдо не найдено. Попробуйте другое название.</p>'}</div><p class="subtle">Часть меню для демонстрации интерфейса.<br>Фото из макета меню; подачу подтвердим перед запуском.</p>`}`}
+const orderTotal=(mode=state.fulfillment)=>Math.max(0,total()-discount())+((mode==='За столом'||mode==='Доставка'&&showCourierTips)?Number(state.tip||0):0);
+function summary(mode=state.fulfillment){const service=mode==='За столом'?['Обслуживание','За столом']:mode==='Самовывоз'?['Получение','Самовывоз']:['Доставка','Уточняется'];const tipEnabled=mode==='За столом'||mode==='Доставка'&&showCourierTips;const tip=tipEnabled?Number(state.tip||0):0;const tipLabel=mode==='За столом'?'Чаевые персоналу':'Чаевые курьеру';return `<div class="summary-row"><span>Позиции · ${count()}</span><span>${money(total())}</span></div><div class="summary-row promo-summary" ${discount()?'':'hidden'}><span>Скидка по промокоду</span><span>−${money(discount())}</span></div><div class="summary-row"><span>${service[0]}</span><span>${service[1]}</span></div><div class="summary-row tip-summary" data-tip-row ${tip?'':'hidden'}><span>${tipLabel}</span><span data-tip-total>${money(tip)}</span></div><div class="summary-row total"><span>Итого</span><span data-order-total>${money(orderTotal(mode))}</span></div>`}
+function cart(){return pageHead('Ваша корзина')+(count()?`<div class="cart-list">${allItems().filter(p=>qty(p.id)).map(p=>`<article class="cart-item"><img src="${foodImage(p)}" alt="${safe(p.name)}"><div class="cart-details"><h3>${safe(p.name)}</h3><small>${safe(p.weight)}</small><div class="price-row"><span class="price">${money(p.price*qty(p.id))}</span>${counter(p)}</div></div></article>`).join('')}</div><div class="panel"><h2>Ваш заказ</h2>${summary()}<button class="primary" data-page="checkout">Оформить заказ</button></div><p class="subtle">Стоимость доставки будет определена после настройки зон.</p>`:empty('bag','Пока пусто','Добавьте что-нибудь вкусное из меню.'))}
+function empty(icon,title,desc){return `<div class="empty"><span class="icon-box">${svg(icon)}</span><h2>${title}</h2><p>${desc}</p><button class="primary" data-page="menu">Открыть меню</button></div>`}
+function tipChoicesMarkup(){
+  const values=[0,49,99,149,199],current=Number(state.tip)||0,custom=current>0&&!values.includes(current)?current:'';
+  return values.map(value=>`<label class="tip-choice"><input type="radio" name="tip" value="${value}" ${current===value?'checked':''}><span>${value?money(value):'Без чаевых'}</span></label>`).join('')+`<label class="tip-custom ${custom?'selected':''}"><input type="number" name="customTip" value="${custom}" inputmode="numeric" min="1" max="100000" step="1" placeholder="Своя сумма" aria-label="Своя сумма чаевых"><span>₽</span></label>`;
+}
+function courierTipsMarkup(){
+  return `<section class="panel checkout-tips"><div class="checkout-option-head"><div><h2>Чаевые курьеру</h2><p>Передадим курьеру полностью</p></div><span aria-hidden="true">${svg('heart')}</span></div><div class="tip-scroll" role="radiogroup" aria-label="Чаевые курьеру">${tipChoicesMarkup()}</div></section>`;
+}
+function staffTipsMarkup(){
+  return `<section class="panel checkout-tips staff-tips"><div class="checkout-option-head"><div><h2>Чаевые персоналу</h2><p>Поблагодарите официанта и команду кафе</p></div><span aria-hidden="true">${svg('heart')}</span></div><div class="tip-scroll" role="radiogroup" aria-label="Чаевые персоналу">${tipChoicesMarkup()}</div></section>`;
+}
+function promoCodeMarkup(){
+  return `<section class="panel checkout-promo"><div class="checkout-option-head"><div><h2>Промокод</h2><p>Введите код скидки ресторана</p></div><span aria-hidden="true">${svg('percent')}</span></div><label class="promo-input"><input id="promoCode" name="promo" value="${safe(String(state.promoCode||''))}" autocomplete="off" maxlength="32" placeholder="Промокод или сертификат" aria-label="Промокод"><button type="button" id="promoApply">Применить</button></label></section>`;
+}
+
+const paymentMethodMeta={
+  card:{label:'Онлайн-картой',icon:'card'},
+  terminal:{label:'Терминалом',icon:'card'},
+  sbp:{label:'СБП',brandLogo:'https://upload.wikimedia.org/wikipedia/commons/b/bc/Faster_Payment_System_Russia_logo.svg'},
+  cash:{label:'Наличными',icon:'cash'}
+};
+function paymentMethodsMarkup(mode=state.fulfillment){
+  const onsite=mode==='За столом'||mode==='Самовывоз';
+  const order=onsite?['cash','terminal','card','sbp']:['card','sbp','cash'];
+  const methods=order.filter(id=>enabledPaymentMethods.includes(id)&&paymentMethodMeta[id]&&(id!=='card'||demoFlags.onlinePayment)&&(id!=='sbp'||demoFlags.sbp));
+  const visible=methods;
+  if(!visible.length)return '';
+  const descriptions={
+    'За столом':{cash:'Официанту',terminal:'Принесём к столу',card:'Сохранённая карта',sbp:'Оплата онлайн'},
+    'Самовывоз':{cash:'При получении',terminal:'При получении',card:'Сохранённая карта',sbp:'Оплата онлайн'},
+    'Доставка':{cash:'Курьеру',card:'Сохранённая карта',sbp:'Оплата онлайн'}
+  };
+  return `<div class="panel checkout-payment"><div class="section-heading"><span>3</span><div><h2>Способ оплаты</h2><p>Листайте вправо, чтобы увидеть все</p></div></div><div class="payment-carousel"><div class="payment-grid">${visible.map((id,index)=>{const method=paymentMethodMeta[id],hint=descriptions[mode]?.[id]||'';return `<label class="payment-card ${index===0?'selected':''}"><input type="radio" name="payment" value="${id}" ${index===0?'checked':''}><span class="payment-method-icon${method.brandLogo?' payment-brand-logo':''}">${method.brandLogo?`<img src="${method.brandLogo}" alt="" aria-hidden="true">`:svg(method.icon)}</span><span class="payment-copy"><strong>${method.label}</strong>${hint?`<small>${hint}</small>`:''}</span></label>`}).join('')}</div></div></div>`;
+}
+function checkout(){if(!count())return cart();
+let options=[
+{value:'Доставка',icon:'delivery',title:'Доставка',desc:'Привезём по вашему адресу'},
+{value:'Самовывоз',icon:'pickup',title:'Самовывоз',desc:'Заберите в выбранном филиале'},
+{value:'За столом',icon:'table',title:'За столом',desc:'Подадим прямо к вашему столу'}
+];
+if(!demoFlags.delivery)options=options.filter(option=>option.value!=='Доставка');
+if(!options.some(option=>option.value===state.fulfillment))state.fulfillment=options[0].value;
+const choices=`<div class="panel checkout-methods"><div class="section-heading"><span>1</span><div><h2>Как получить заказ?</h2><p>Выберите удобный способ</p></div></div><div class="fulfillment-grid">${options.map(o=>`<label class="fulfillment-card ${o.value===state.fulfillment?'selected':''}"><input type="radio" name="fulfillment" value="${o.value}" ${o.value===state.fulfillment?'checked':''}><span class="fulfillment-icon">${svg(o.icon)}</span><span class="fulfillment-copy"><strong>${o.title}</strong><small>${o.desc}</small></span><span class="choice-check">${svg('check')}</span></label>`).join('')}</div></div>`;
+const steps=`<div class="checkout-steps" aria-label="Этапы оформления"><span class="done"><em>${svg('check')}</em><small>Корзина</small></span><b></b><span class="active"><em>2</em><small>Детали</small></span><b></b><span><em>3</em><small>Готово</small></span></div>`;
+const commentField=`<label class="field checkout-field checkout-comment"><span>Комментарий к заказу <i>необязательно</i></span><div class="input-shell textarea-shell">${svg('note')}<textarea name="comment" placeholder="Например: не добавлять лук, позвонить перед доставкой"></textarea></div></label>`;
+if(state.fulfillment==='За столом')return pageHead('Оформление')+steps+`<form id="checkoutForm">${choices}<div class="panel table-order-panel"><div class="section-heading"><span>2</span><div><h2>Укажите номер стола</h2><p>Больше ничего заполнять не нужно</p></div></div><label class="field checkout-field table-number"><span>Номер стола</span><div class="input-shell">${svg('table')}<input name="address" type="number" inputmode="numeric" min="1" max="999" required placeholder="Например, 12" aria-label="Номер стола"></div></label><div class="table-hint">${svg('check')}<span>Заказ передадим сотрудникам этого филиала</span></div>${commentField}</div>${staffTipsMarkup()}${promoCodeMarkup()}${paymentMethodsMarkup('За столом')}<div class="panel checkout-total"><h2>Ваш заказ</h2>${summary('За столом')}<button class="primary checkout-submit" data-order-submit data-submit-label="Заказать к столу" type="submit">Заказать к столу · ${money(orderTotal('За столом'))}</button></div></form>`;
+if(state.fulfillment==='Доставка'){
+  const savedAddress=(typeof deliveryAddress!=='undefined'&&deliveryAddress)||localProfile.address||(checkoutPreview?'ул. Ленина, 12':'');
+  const recipientName=localProfile.name||(checkoutPreview?'Мансур':'Получатель не указан');
+  const recipientPhone=localProfile.phone||(checkoutPreview?'+7 ••• •••-12-34':'Добавьте номер телефона');
+  const details=[deliveryDetails.flat&&'кв. '+deliveryDetails.flat,deliveryDetails.entrance&&'подъезд '+deliveryDetails.entrance,deliveryDetails.floor&&'этаж '+deliveryDetails.floor,deliveryDetails.intercom&&'домофон '+deliveryDetails.intercom].filter(Boolean).join(' · ');
+  return pageHead('Оформление')+steps+`<form id="checkoutForm">${choices}<div class="panel checkout-details saved-checkout-details"><div class="section-heading"><span>2</span><div><h2>Доставка</h2><p>Сохранённые данные подставлены автоматически</p></div></div><article class="saved-data-card ${savedAddress?'':'needs-data'}"><span class="saved-data-icon">${svg('pin')}</span><div><small>АДРЕС</small><strong>${safe(savedAddress||'Укажите адрес доставки')}</strong><p>${details?safe(details):'Добавьте квартиру, подъезд и этаж'}</p></div><button type="button" id="checkoutAddressButton">Изменить</button></article><article class="saved-data-card"><span class="saved-data-icon">${svg('person')}</span><div><small>ПОЛУЧАТЕЛЬ</small><strong>${safe(recipientName)}</strong><p>${safe(recipientPhone)}</p></div><button type="button" data-profile="details">Изменить</button></article><button type="button" class="delivery-details-button" data-profile="delivery-details">${svg('home')}<span><strong>${details?'Детали доставки':'Добавить детали доставки'}</strong><small>${details?safe(details):'Квартира, подъезд, этаж и домофон'}</small></span><b>→</b></button>${commentField}</div>${showCourierTips?courierTipsMarkup():''}${promoCodeMarkup()}${paymentMethodsMarkup()}<div class="panel checkout-total"><h2>Ваш заказ</h2>${summary()}<button class="primary checkout-submit" data-order-submit data-submit-label="Заказать" type="submit">Заказать · ${money(orderTotal())}</button><p class="secure-note">${svg('check')} Адрес и контакты можно изменить перед заказом</p></div></form>`;
+}
+const addressLabel='Филиал самовывоза';
+const addressPlaceholder='Выберите филиал';
+return pageHead('Оформление')+steps+`<form id="checkoutForm">${choices}<div class="panel checkout-details"><div class="section-heading"><span>2</span><div><h2>Данные для заказа</h2><p>Сообщим, когда заказ будет готов</p></div></div><label class="field checkout-field"><span>Ваше имя</span><div class="input-shell">${svg('person')}<input name="name" autocomplete="given-name" required placeholder="Как к вам обращаться?"></div></label><label class="field checkout-field"><span>Телефон</span><div class="input-shell">${svg('phone')}<input name="phone" type="tel" autocomplete="tel" required minlength="10" placeholder="+7 (___) ___-__-__"></div></label><label class="field checkout-field" id="addressField"><span>${addressLabel}</span><div class="input-shell">${svg('pickup')}<input name="address" required placeholder="${addressPlaceholder}"></div></label>${commentField}</div>${promoCodeMarkup()}${paymentMethodsMarkup('Самовывоз')}<div class="panel checkout-total"><h2>Ваш заказ</h2>${summary()}<button class="primary checkout-submit" data-order-submit data-submit-label="Оформить самовывоз" type="submit">Оформить самовывоз · ${money(total())}</button><p class="secure-note">${svg('check')} Проверим данные перед подтверждением</p></div></form>`}
+
+function paymentGateway(){
+  const order=lastOrder;
+  if(!order)return pageHead('Оплата')+empty('bag','Заказ не найден','Вернитесь в корзину и оформите заказ заново.');
+  const isSbp=order.paymentId==='sbp';
+  return `<section class="payment-stage" aria-labelledby="paymentStageTitle">
+    <button class="circle payment-back" data-page="checkout" aria-label="Вернуться к оформлению">${svg('back')}</button>
+    <div class="payment-provider-mark ${isSbp?'sbp':''}">${isSbp?`<img src="${paymentMethodMeta.sbp.brandLogo}" alt="СБП">`:svg('card')}</div>
+    <small>БЕЗОПАСНАЯ ОПЛАТА</small>
+    <h1 id="paymentStageTitle">${isSbp?'Оплата через СБП':'Оплата банковской картой'}</h1>
+    <p>${isSbp?'После подтверждения откроется приложение банка.':'Платёжная форма банка откроется на следующем шаге.'}</p>
+    ${isSbp?'<div class="payment-qr" aria-label="Демонстрационный QR-код"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>':'<div class="payment-card-preview"><span>•••• •••• •••• 2026</span><small>БАНКОВСКАЯ КАРТА</small></div>'}
+    <div class="payment-amount"><span>К оплате</span><strong>${money(order.total)}</strong></div>
+    <button class="primary payment-confirm" type="button" data-payment-confirm>${isSbp?'Открыть приложение банка':'Оплатить '+money(order.total)}</button>
+    <button class="payment-cancel" type="button" data-page="checkout">Вернуться к заказу</button>
+    <p class="payment-prototype-note">Прототип: в реальном сервисе результат подтверждает платёжный провайдер.</p>
+  </section>`;
+}
+function paymentError(){
+  return `<section class="payment-result payment-failed" aria-labelledby="paymentErrorTitle"><span>${svg('close')}</span><small>ПЛАТЁЖ НЕ ПРОШЁЛ</small><h1 id="paymentErrorTitle">Не удалось оплатить</h1><p>Деньги не списаны. Проверьте соединение или выберите другой способ оплаты.</p><button class="primary" data-payment-retry>Попробовать снова</button><button class="payment-cancel" data-page="checkout">Изменить способ оплаты</button></section>`;
+}
+function successReceipt(){
+  const settings=typeof cafeSettings!=='undefined'&&cafeSettings?cafeSettings:{};
+  const restaurantName=String(settings.name||'Соф');
+  const logoUrl=String(settings.logoUrl||'');
+  const order=lastOrder||{number:String(Date.now()).slice(-6),paymentId:'card',payment:'Онлайн-картой',paid:true,paymentStatus:'paid',createdAt:new Date(),total:total()};
+  const paid=order.paid===true;
+  const awaitingLabel=order.paymentId==='terminal'?'КАРТОЙ ЧЕРЕЗ ТЕРМИНАЛ':'НАЛИЧНЫМИ ПРИ ПОЛУЧЕНИИ';
+  const items=allItems().filter(item=>qty(item.id));
+  const itemRows=items.map(item=>`<div class="receipt-line"><span>${qty(item.id)} × ${safe(String(item.name))}</span><strong>${money(item.price*qty(item.id))}</strong></div>`).join('')+(Number(order.tip||0)?`<div class="receipt-line"><span>${order.tipType==='staff'?'Чаевые персоналу':'Чаевые курьеру'}</span><strong>${money(Number(order.tip))}</strong></div>`:'');
+  const logo=logoUrl?`<img src="${safe(logoUrl)}" alt="Логотип ${safe(restaurantName)}">`:`<span aria-label="Логотип ${safe(restaurantName)}">${safe(restaurantName.slice(0,3).toUpperCase())}</span>`;
+  const createdAt=new Intl.DateTimeFormat('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}).format(order.createdAt||new Date());
+  return `<section class="receipt-success ${paid?'is-paid':'is-awaiting'}" aria-labelledby="receiptSuccessTitle">
+    <div class="receipt-printer" aria-label="${paid?'Печатается чек':'Печатается подтверждение заказа'}">
+      <div class="printer-top"><i></i></div>
+      <div class="printer-slot"></div>
+      <div class="receipt-window">
+        <article class="printed-receipt">
+          <header class="receipt-brand"><div><strong>${safe(restaurantName)}</strong><small>${paid?'ЭЛЕКТРОННЫЙ ЧЕК':'ПОДТВЕРЖДЕНИЕ ЗАКАЗА'}</small></div><div class="receipt-logo">${logo}</div></header>
+          <div class="receipt-paid ${paid?'':'awaiting'}"><span>${svg(paid?'check':'orders')}</span><div><small>${paid?'ОПЛАТА ПРОШЛА':'ОЖИДАЕТ ОПЛАТЫ'}</small><strong>${money(order.total??total())}</strong></div></div>
+          <div class="receipt-meta"><span>Заказ № ${safe(String(order.number))}</span><span>${safe(createdAt)}</span></div>
+          <div class="receipt-rule"></div>
+          <div class="receipt-lines">${itemRows||'<div class="receipt-line"><span>Заказ принят</span><strong>Готовится</strong></div>'}</div>
+          <div class="receipt-rule"></div>
+          <div class="receipt-line receipt-total"><span>ИТОГО</span><strong>${money(order.total??total())}</strong></div>
+          <div class="receipt-line receipt-method"><span>Способ оплаты</span><strong>${safe(String(order.payment||'При получении'))}</strong></div>
+          ${paid?'':`<div class="receipt-awaiting-note">${awaitingLabel}</div>`}
+          <footer><strong>${paid?'Спасибо за оплату!':'Заказ принят!'}</strong><small>Статус заказа появится в разделе «Мои заказы»</small><div class="receipt-barcode" aria-hidden="true"></div><span>SOF-${safe(String(order.number))}</span></footer>
+        </article>
+      </div>
+      <div class="printer-bottom"></div>
+    </div>
+    <div class="receipt-success-copy"><span class="success-check">${svg('check')}</span><h1 id="receiptSuccessTitle">${paid?'Оплата прошла':'Заказ принят'}</h1><p>${paid?'Заказ принят. Ваш чек готов.':order.paymentId==='terminal'?'Оплатите заказ картой через терминал.':'Оплатите заказ наличными при получении.'}</p><button class="primary" data-page="menu">Вернуться в меню</button></div>
+  </section>`;
+}
+
+const preferences={sound:true,haptics:true};
+let localProfile={name:'',phone:'',email:'',address:''};
+try{Object.assign(preferences,JSON.parse(localStorage.getItem('sof-feedback')||'{}'));Object.assign(localProfile,JSON.parse(localStorage.getItem('sof-local-profile')||'{}'))}catch{}
+if(checkoutPreview){if(!localProfile.name)localProfile.name='Мансур';if(!localProfile.phone)localProfile.phone='+7 ••• •••-12-34'}
+function profile(){return pageHead('Мой профиль')+`<div class="profile-title"><div class="profile-icon">${svg('user')}</div><h2>${safe(localProfile.name)||'Рады видеть вас в «Соф»'}</h2><p>Войдите, чтобы ваши заказы всегда были рядом</p><span class="guest-chip">Гостевой профиль</span></div><div class="panel login-panel"><h2>Войти или зарегистрироваться</h2><button class="auth-button yandex" data-auth="yandex"><b>Я</b>Войти с Яндекс ID<span>→</span></button><button class="auth-button phone" data-auth="phone">${svg('user')}По номеру телефона<span>→</span></button><button class="auth-button max" data-auth="max"><b>М</b>Продолжить в MAX<span>→</span></button><p class="auth-note">Способы входа готовятся к подключению</p></div><div class="profile-shortcuts"><button data-page="orders">${svg('orders')}<strong>Заказы</strong><small>История заказов</small></button><button data-page="favorites">${svg('heart')}<strong>Избранное</strong><small>${state.favorites.length} сохранено</small></button></div><div class="panel"><h2>Личное</h2><button class="menu-row" data-profile="details">${svg('user')}Мои данные<span>→</span></button><button class="menu-row" data-profile="address">${svg('pin')}Адрес доставки<span>→</span></button><button class="menu-row" id="profileBranch">${svg('pin')}Адрес на карте<span>${localStorage.getItem('sof-delivery-address')?'Указан':'Указать'} →</span></button></div><div class="panel"><h2>Настройки приложения</h2>${[['sound','Звук переключения','Мягкий щелчок при выборе категории'],['haptics','Вибрация','Если поддерживается устройством']].map(([key,label,desc])=>`<button class="setting-row" data-setting="${key}" role="switch" aria-checked="${preferences[key]}"><span><strong>${label}</strong><small>${desc}</small></span><i class="toggle ${preferences[key]?'on':''}"></i></button>`).join('')}</div><div class="panel"><button class="menu-row" data-profile="help">${svg('bell')}Помощь и информация<span>→</span></button></div><p class="subtle">Соф · С заботой о каждом заказе<br>Демонстрационная версия</p>`}
+function openTranslationSheet(){
+  const d=document.querySelector('#accountDialog');
+  const languageCatalog={ru:['ru','Русский','RU'],en:['en','English','EN'],uz:['uz','O‘zbekcha','UZ'],tg:['tg','Тоҷикӣ','TJ']};
+  const languages=demoFlags.languages.map(code=>languageCatalog[code]).filter(Boolean);
+  d.innerHTML=`<div class="sheet-head"><div><small class="translation-kicker">ПЕРЕВОД МЕНЮ</small><h2>Выберите язык</h2></div><button class="circle" aria-label="Закрыть" onclick="this.closest('dialog').close()">✕</button></div><p class="translation-note">Демонстрация подключаемой функции ресторана</p><div class="language-list">${languages.map(([code,label,badge],index)=>`<button type="button" class="language-option ${index===0?'active':''}" data-menu-language="${code}"><b>${badge}</b><span><strong>${label}</strong><small>${index===0?'Текущий язык':'Перевести меню'}</small></span><i>${index===0?svg('check'):'→'}</i></button>`).join('')}</div>`;
+  d.showModal();
+}
+function openAccountSheet(kind){const d=document.querySelector('#accountDialog');const head=t=>`<div class="sheet-head"><h2>${t}</h2><button class="circle" onclick="this.closest('dialog').close()" aria-label="Закрыть">✕</button></div>`;
+if(kind==='delivery-details'){d.innerHTML=head('Детали доставки')+`<p class="muted">Эти данные сохранятся вместе с адресом и подставятся в следующий заказ.</p><form id="deliveryDetailsForm"><div class="address-type-grid"><label><input type="radio" name="type" value="apartment" ${deliveryDetails.type!=='house'?'checked':''}><span>Квартира</span></label><label><input type="radio" name="type" value="house" ${deliveryDetails.type==='house'?'checked':''}><span>Частный дом</span></label></div><div class="delivery-detail-fields" ${deliveryDetails.type==='house'?'hidden':''}><label class="field">Квартира<input name="flat" inputmode="numeric" value="${safe(deliveryDetails.flat)}" placeholder="45"></label><label class="field">Подъезд<input name="entrance" inputmode="numeric" value="${safe(deliveryDetails.entrance)}" placeholder="2"></label><label class="field">Этаж<input name="floor" inputmode="numeric" value="${safe(deliveryDetails.floor)}" placeholder="7"></label><label class="field">Домофон<input name="intercom" value="${safe(deliveryDetails.intercom)}" placeholder="45"></label></div><label class="leave-at-door"><input type="checkbox" name="leaveAtDoor" ${deliveryDetails.leaveAtDoor?'checked':''}><span>${svg('check')}</span>Оставить у двери</label><button class="primary" type="submit">Сохранить детали</button></form>`}
+else if(kind==='details'||kind==='address'){d.innerHTML=head(kind==='details'?'Мои данные':'Адрес доставки')+`<p class="muted">Сохраняется только в этом браузере до подключения личного кабинета.</p><form id="localProfileForm" data-kind="${kind}">${kind==='details'?`<label class="field">Имя<input name="name" maxlength="60" autocomplete="given-name" value="${safe(localProfile.name)}" required></label><label class="field">Телефон<input name="phone" type="tel" autocomplete="tel" inputmode="tel" value="${safe(localProfile.phone)}" placeholder="+7 (999) 123-45-67" required></label><label class="field">Электронная почта<input name="email" type="email" autocomplete="email" value="${safe(localProfile.email)}"></label>`:`<label class="field">Адрес<input name="address" maxlength="250" autocomplete="street-address" value="${safe(localProfile.address)}" placeholder="Улица, дом, квартира" required></label>`}<button class="primary" type="submit">Сохранить</button></form>`}
+else if(kind==='phone'){d.innerHTML=head('Вход по телефону')+`<p class="muted">Ваш номер — для входа и связи по заказу.</p><form id="phoneAuthForm"><label class="field">Номер телефона<input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (999) 123-45-67" required pattern="[+0-9 ()-]{10,20}"></label><div class="connection-note">SMS-вход ещё не подключён. Код пока не отправляется.</div><button class="primary" type="submit">Проверить подключение SMS</button></form>`}
+else if(kind==='yandex'||kind==='max'){d.innerHTML=head(kind==='yandex'?'Вход с Яндекс ID':'Вход через MAX')+`<div class="provider-hero ${kind}">${kind==='yandex'?'Я':'М'}</div><h3>Скоро можно будет войти</h3><p class="muted">${kind==='yandex'?'После подключения Яндекс ID вы сможете безопасно войти через свой аккаунт.':'После подключения мини-приложения «Соф» в MAX здесь появится вход через ваш аккаунт.'}</p><div class="connection-note">Этот способ входа ещё не подключён.</div><button class="primary" onclick="this.closest('dialog').close()">Понятно</button>`}
+else{d.innerHTML=head('Помощь и информация')+`<p class="muted">Это демонстрационная версия «Соф». Реальные заказы, оплата и вход ещё не подключены.</p><p class="muted">Контакты ресторана, правила доставки и документы появятся перед запуском.</p><button class="primary" onclick="this.closest('dialog').close()">Понятно</button>`}d.showModal()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.auth)openAccountSheet(b.dataset.auth);if(b.dataset.profile)openAccountSheet(b.dataset.profile);if(b.dataset.menuLanguage){document.querySelector('#accountDialog').close();toast('Язык меню выбран: '+b.querySelector('strong').textContent)}if(b.dataset.setting){unlockFeedback();const key=b.dataset.setting;preferences[key]=!preferences[key];localStorage.setItem('sof-feedback',JSON.stringify(preferences));render();if(preferences[key])selectionFeedback()}});
+document.addEventListener('submit',e=>{if(e.target.id==='localProfileForm'){e.preventDefault();for(const key of ['name','phone','email','address']){const input=e.target.querySelector(`[name="${key}"]`);if(input)localProfile[key]=input.value.trim()}localStorage.setItem('sof-local-profile',JSON.stringify(localProfile));document.querySelector('#accountDialog').close();render();toast('Сохранено на этом устройстве')}if(e.target.id==='deliveryDetailsForm'){e.preventDefault();const data=new FormData(e.target);deliveryDetails={type:data.get('type')||'apartment',flat:String(data.get('flat')||'').trim(),entrance:String(data.get('entrance')||'').trim(),floor:String(data.get('floor')||'').trim(),intercom:String(data.get('intercom')||'').trim(),leaveAtDoor:data.get('leaveAtDoor')==='on'};if(deliveryDetails.type==='house')Object.assign(deliveryDetails,{flat:'',entrance:'',floor:'',intercom:''});localStorage.setItem('sof-delivery-details',JSON.stringify(deliveryDetails));document.querySelector('#accountDialog').close();render();toast('Детали доставки сохранены')}if(e.target.id==='phoneAuthForm'){e.preventDefault();toast('SMS-вход ещё не подключён. Код не отправлен.')}});
+function render(){document.body.classList.toggle('demo-dark',demoFlags.theme==='dark');document.body.classList.toggle('demo-closed',!demoFlags.restaurantOpen);document.body.classList.toggle('demo-offline',!demoFlags.networkOnline);document.querySelector('#view').innerHTML=state.page==='menu'?menu():state.page==='cart'?cart():state.page==='checkout'?checkout():state.page==='favorites'?pageHead('Избранное')+(state.favorites.length?`<div class="grid">${allItems().filter(p=>state.favorites.includes(p.id)).map(card).join('')}</div>`:empty('heart','Любимое — рядом','Нажмите на сердечко у понравившегося блюда.')):state.page==='orders'?pageHead('Мои заказы')+empty('orders','Пока нет заказов','После подключения сервиса здесь появится история.'):state.page==='payment'?paymentGateway():state.page==='payment-error'?paymentError():state.page==='success'?successReceipt():profile();document.querySelector('#nav').innerHTML=`<div class="bottom-nav">${[['menu','home','Меню'],['favorites','heart','Избранное'],['orders','orders','Заказы'],['cart','bag','Корзина'],['profile','user','Профиль']].map(([p,icon,label])=>`<button data-page="${p}" aria-label="${label}" ${state.page===p?'aria-current="page"':''} class="${state.page===p?'active':''}">${svg(icon)}${p==='cart'&&count()?`<span class="nav-count">${count()}</span>`:''}</button>`).join('')}</div>${count()&&['menu','favorites'].includes(state.page)?`<button class="cart-floating" data-page="cart"><small>В корзине · ${count()} шт.</small><strong>${money(total())}</strong><span class="round">${svg('bag')}</span></button>`:''}`;const b=document.querySelector('#cartBadge');b.hidden=!count();b.textContent=count();const status=document.querySelector('#demoStatus');if(status){status.hidden=demoFlags.restaurantOpen&&demoFlags.networkOnline;status.textContent=!demoFlags.networkOnline?'Нет соединения · оформление временно недоступно':'Ресторан закрыт · заказ временно недоступен'}hydrate();if(state.page==='checkout')updateCheckoutPaymentButton()}
+function navigate(p){state.page=p;render();window.scrollTo({top:0,behavior:'instant'})}
+function showProduct(id){const p=allItems().find(p=>p.id===id);if(!p)return;const d=document.querySelector('#productDialog');d.innerHTML=`<div class="sheet-head"><small class="muted">${safe(p.category)}</small><button class="circle" aria-label="Закрыть" onclick="this.closest('dialog').close()">✕</button></div><img class="detail-photo" src="${foodImage(p)}" alt="${safe(p.name)}"><h2 class="detail-name">${safe(p.name)}</h2><span class="detail-weight">${safe(p.weight)}</span><p class="detail-desc">${safe(p.desc)}</p><div class="price-row"><span class="price">${money(p.price)}</span>${counter(p)}</div><button class="primary" onclick="this.closest('dialog').close()">Вернуться к меню</button>`;if(!d.open)d.showModal()}
+document.addEventListener('click',e=>{const b=e.target.closest('button,[data-product]');if(!b||b.disabled)return;if(b.dataset.delta)change(b.dataset.id,Number(b.dataset.delta));else if(b.dataset.favorite)favorite(b.dataset.favorite);else if(b.dataset.product)showProduct(b.dataset.product);else if(b.dataset.page)navigate(b.dataset.page);else if(b.dataset.category){selectArcCategory(b)}else if(b.dataset.mode){state.mode=b.dataset.mode;state.category='Все';state.query='';updateCatalogCategories();render()}else if(['branchButton','profileBranch','checkoutAddressButton'].includes(b.id))openBranchSelector();else if(b.id==='headerCart')navigate('cart');else if(b.id==='translationButton')openTranslationSheet();else if(b.id==='filterButton'){state.category='Все';state.query='';render();toast('Показаны все блюда')}else if(b.dataset.paymentConfirm!==undefined){b.disabled=true;b.textContent='Проверяем оплату…';setTimeout(()=>{if(!lastOrder)return;lastOrder.createdAt=new Date();if(paymentShouldFail){lastOrder.paymentStatus='failed';navigate('payment-error')}else{lastOrder.paid=true;lastOrder.paymentStatus='paid';navigate('success')}},1000)}else if(b.dataset.paymentRetry!==undefined){if(lastOrder)lastOrder.paymentStatus='pending';navigate('payment')}else if(b.id==='promoApply'){const input=document.querySelector('#promoCode');state.promoCode=input?.value.trim().toUpperCase()||'';state.promoDiscount=state.promoCode==='SOF10'?Math.round(total()*.1):state.promoCode==='WELCOME200'?200:0;render();toast(!state.promoCode?'Введите промокод':state.promoDiscount?'Промокод применён':'Промокод не найден')}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.product)showProduct(e.target.dataset.product)});
+function updateCheckoutPaymentButton(){const submit=document.querySelector('[data-order-submit]'),selected=document.querySelector('input[name="payment"]:checked');if(!submit)return;const online=onlinePaymentIds.includes(selected?.value);submit.textContent=(online?'Перейти к оплате':submit.dataset.submitLabel||'Заказать')+' · '+money(orderTotal())}
+function updateTipPreview(){const tipRow=document.querySelector('[data-tip-row]'),tipTotal=document.querySelector('[data-tip-total]'),orderAmount=document.querySelector('[data-order-total]');if(tipRow)tipRow.hidden=!state.tip;if(tipTotal)tipTotal.textContent=money(state.tip);if(orderAmount)orderAmount.textContent=money(orderTotal());updateCheckoutPaymentButton()}
+document.addEventListener('input',e=>{if(e.target.id==='search'){const pos=e.target.selectionStart;state.query=e.target.value;render();const s=document.querySelector('#search');s.focus();s.setSelectionRange(pos,pos)}if(e.target.name==='customTip'){const value=Math.min(100000,Math.max(0,Math.round(Number(e.target.value)||0)));state.tip=value;document.querySelectorAll('input[name="tip"]').forEach(input=>input.checked=false);const custom=e.target.closest('.tip-custom');if(custom)custom.classList.toggle('selected',Boolean(value));if(!value){const noTip=document.querySelector('input[name="tip"][value="0"]');if(noTip)noTip.checked=true}updateTipPreview()}});
+document.addEventListener('change',e=>{if(e.target.name==='tip'){state.tip=Number(e.target.value)||0;const custom=document.querySelector('input[name="customTip"]');if(custom){custom.value='';custom.closest('.tip-custom')?.classList.remove('selected')}updateTipPreview()}if(e.target.name==='type'&&e.target.closest('#deliveryDetailsForm')){const fields=e.target.closest('form').querySelector('.delivery-detail-fields');if(fields)fields.hidden=e.target.value==='house'}if(e.target.name==='payment')updateCheckoutPaymentButton();if(e.target.name==='fulfillment'){state.fulfillment=e.target.value;state.tip=0;const values=Object.fromEntries(new FormData(document.querySelector('#checkoutForm')));render();const f=document.querySelector('#checkoutForm');for(const [k,v]of Object.entries(values)){const input=f.querySelector(`[name="${k}"]:not([type="radio"])`);if(input&&k!=='address')input.value=v}}});
+document.addEventListener('submit',e=>{if(e.target.id==='checkoutForm'){e.preventDefault();if(!demoFlags.networkOnline||!demoFlags.restaurantOpen){toast(!demoFlags.networkOnline?'Нет соединения':'Ресторан сейчас закрыт');return}const data=new FormData(e.target);const paymentId=String(data.get('payment')||'cash'),online=onlinePaymentIds.includes(paymentId),submit=e.target.querySelector('[data-order-submit]');if(submit){submit.disabled=true;submit.textContent=online?'Готовим оплату…':'Создаём заказ…'}lastOrder={number:String(Date.now()).slice(-6),paymentId,payment:paymentMethodMeta[paymentId]?.label||'При получении',paid:false,paymentStatus:online?'pending':'awaiting',createdAt:new Date(),total:orderTotal(),tip:(state.fulfillment==='За столом'||state.fulfillment==='Доставка'&&showCourierTips)?Number(state.tip||0):0,tipType:state.fulfillment==='За столом'?'staff':state.fulfillment==='Доставка'?'courier':null,promoCode:String(data.get('promo')||'')};setTimeout(()=>navigate(online?'payment':'success'),1000)}});
+
+// React demo panel updates these preview-only flags in real time. Production values come from the restaurant backend.
+window.sofDemo={getFlags:()=>({...demoFlags,languages:[...demoFlags.languages]}),setFlags(next){demoFlags={...demoFlags,...next,languages:Array.isArray(next.languages)?next.languages:demoFlags.languages};showMenuTranslation=demoFlags.languages.length>0;enabledPaymentMethods=['cash','terminal',...(demoFlags.onlinePayment?['card']:[]),...(demoFlags.sbp?['sbp']:[])];if(!demoFlags.delivery&&state.fulfillment==='Доставка')state.fulfillment='Самовывоз';render()},resetCart(){state.cart={};state.promoCode='';state.promoDiscount=0;persist();navigate('menu')}};
+
+let arcCategories=[{name:'Горячее',image:'kazan'},{name:'Говядина',image:'roast'},{name:'Все',image:'plov'},{name:'Супы',image:'shurpa'},{name:'Баранина',image:'kazan'}];
+function visibleItems(){return state.mode==='Продукты'?products:dishes}
+function matchesCategory(p){return state.category==='Все'||p.category===state.category||(state.category==='Говядина'&&p.name.includes('говядины'))||(state.category==='Баранина'&&p.name.includes('баранины'))}
+function card(p){const saved=state.favorites.includes(p.id);return `<article class="food" data-glisse-backdrop><button class="heart ${saved?'on':''}" data-favorite="${p.id}" aria-label="${saved?'Убрать '+safe(p.name)+' из избранного':'Добавить '+safe(p.name)+' в избранное'}">${svg('heart')}</button><div class="photo" data-product="${p.id}" role="button" tabindex="0" aria-label="Подробнее: ${safe(p.name)}"><img src="${foodImage(p)}" alt="${safe(p.name)}" loading="lazy"></div><div class="food-copy"><span class="dish-label">${safe(p.category.toUpperCase())}</span><h3 data-product="${p.id}">${safe(p.name)}</h3><p class="weight">${safe(p.weight)}</p><div class="price-row"><span class="price"><em>₽</em>${p.price}</span>${counter(p)}</div></div></article>`}
+function menu(){const filtered=visibleItems().filter(p=>matchesCategory(p)&&p.name.toLowerCase().includes(state.query.toLowerCase()));return `<h1 class="intro">Голодны? <span>Закажите в «Соф».</span></h1>${products.length?`<div class="modes"><button data-mode="Кафе" class="${state.mode==='Кафе'?'active':''}">Кафе</button><button data-mode="Продукты" class="${state.mode==='Продукты'?'active':''}">Продукты</button></div>`:''}<div class="search"><label>${svg('search')}<input id="search" placeholder="Найти любимое блюдо..." value="${safe(state.query)}" aria-label="Поиск блюд"></label>${showMenuTranslation?`<button class="circle translate-menu-button" id="translationButton" aria-label="Перевести меню">${svg('translate')}</button>`:''}<button class="circle" id="filterButton" aria-label="Показать все блюда">${svg('filter')}</button></div>${promoMarkup()}<div class="arc-shell"><div class="arc-backdrop"></div><div class="arc-track" id="arcTrack" role="tablist" aria-label="Категории блюд">${arcCategories.map((c,i)=>`<button class="arc-category ${state.category===c.name?'active':''}" data-category="${safe(c.name)}" data-slot="${i}" role="tab" aria-selected="${state.category===c.name}" tabindex="${state.category===c.name?'0':'-1'}"><img src="${foodImage(c)}" alt=""><span>${safe(c.name)}</span><b></b></button>`).join('')}</div></div><div class="grid" id="menuGrid">${filtered.map(card).join('')||'<p class="no-results">Позиции не найдены. Попробуйте другую категорию или название.</p>'}</div><p class="subtle">Соф · Каталог<br>Заказы и оплата не подключены</p>`}
+function getPromoBanners(){
+  const configured=typeof cafeSettings!=='undefined'&&Array.isArray(cafeSettings?.banners)?cafeSettings.banners.filter(b=>b&&b.enabled!==false):[];
+  return configured.length?configured:defaultBanners;
+}
+function promoAction(b,i){
+  const fallback=defaultBanners[i%defaultBanners.length];
+  const type=String(b.actionType||(b.productId?'product':b.category?'category':fallback.actionType));
+  const value=String(b.actionValue||b.productId||b.category||fallback.actionValue);
+  return {type:type==='product'?'product':'category',value};
+}
+function promoMarkup(){
+  const banners=getPromoBanners();
+  return `<section class="sof-banner" aria-label="Акции и предложения"><div class="sof-banner-track" id="promoTrack">${banners.map((b,i)=>{const action=promoAction(b,i);return `<article class="sof-banner-slide tone-${safe(String(b.tone||defaultBanners[i%defaultBanners.length].tone))}" data-promo-slide="${i}"><div class="sof-banner-copy"><small>${safe(String(b.eyebrow||'Специальное предложение'))}</small><h2>${safe(String(b.title||'Любимые блюда'))}</h2><p>${safe(String(b.text||b.subtitle||'Закажите в «Соф»'))}</p><button type="button" class="sof-banner-cta" data-promo-action="${safe(action.type)}" data-promo-target="${safe(action.value)}" aria-label="Открыть: ${safe(String(b.title||'предложение'))}"><span>${safe(String(b.badge||'Смотреть блюда'))}</span><b aria-hidden="true">→</b></button></div><img src="${safe(String(b.imageUrl||foodImage({image:b.image||defaultBanners[i%defaultBanners.length].image})))}" alt="" loading="${i?'lazy':'eager'}"></article>`}).join('')}</div><div class="sof-banner-dots" role="tablist" aria-label="Выбор баннера">${banners.map((_,i)=>`<button type="button" data-promo-index="${i}" class="${i===promoIndex?'active':''}" aria-label="Баннер ${i+1}" aria-selected="${i===promoIndex}"></button>`).join('')}</div></section>`;
+}
+function attachPromo(){
+  promoController?.destroy();promoController=null;
+  const track=document.querySelector('#promoTrack');if(!track)return;
+  const slides=[...track.querySelectorAll('[data-promo-slide]')],dots=[...document.querySelectorAll('[data-promo-index]')];
+  if(!slides.length)return;promoIndex=Math.min(promoIndex,slides.length-1);
+  let timer=0,scrollFrame=0,paused=false;
+  const select=index=>{promoIndex=wrapIndex(index,slides.length);slides.forEach((slide,i)=>slide.classList.toggle('is-active',i===promoIndex));dots.forEach((dot,i)=>{const active=i===promoIndex;dot.classList.toggle('active',active);dot.setAttribute('aria-selected',String(active))})};
+  const go=(index,behavior='smooth')=>{select(index);track.scrollTo({left:slides[promoIndex].offsetLeft,behavior})};
+  const start=()=>{clearInterval(timer);if(slides.length>1&&!paused&&!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>go(promoIndex+1),4800)};
+  dots.forEach((dot,i)=>dot.addEventListener('click',()=>{go(i);start()}));
+  track.querySelectorAll('[data-promo-action]').forEach(button=>button.addEventListener('click',event=>{
+    event.stopPropagation();clearInterval(timer);
+    const type=button.dataset.promoAction,target=button.dataset.promoTarget;
+    if(type==='product'){const product=allItems().find(item=>item.id===target);if(product)showProduct(product.id);else toast('Блюдо пока недоступно')}
+    else{state.mode='Кафе';state.category=target||'Все';state.query='';navigate('menu');requestAnimationFrame(()=>document.querySelector('.arc-shell')?.scrollIntoView({behavior:'smooth',block:'center'}))}
+  }));
+  track.addEventListener('scroll',()=>{cancelAnimationFrame(scrollFrame);scrollFrame=requestAnimationFrame(()=>{const index=Math.round(track.scrollLeft/Math.max(1,track.clientWidth));select(index)})},{passive:true});
+  track.addEventListener('pointerdown',()=>{paused=true;clearInterval(timer)});
+  track.addEventListener('pointerup',()=>{paused=false;start()});
+  track.addEventListener('pointercancel',()=>{paused=false;start()});
+  requestAnimationFrame(()=>go(promoIndex,'auto'));start();
+  promoController={destroy(){clearInterval(timer);cancelAnimationFrame(scrollFrame)}};
+}
+
+let arcController=null,audioContext=null;
+function unlockFeedback(){try{const Audio=window.AudioContext||window.webkitAudioContext;if(!audioContext&&Audio)audioContext=new Audio();if(audioContext?.state==='suspended')audioContext.resume().catch(()=>{})}catch{}}
+function selectionFeedback(){if(preferences.haptics){try{window.navigator?.vibrate?.(8)}catch{}}if(preferences.sound&&audioContext?.state==='running'){try{const t=audioContext.currentTime,o=audioContext.createOscillator(),g=audioContext.createGain();o.type='sine';o.frequency.setValueAtTime(1200,t);o.frequency.exponentialRampToValueAtTime(650,t+.018);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.045,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+.028);o.connect(g);g.connect(audioContext.destination);o.start(t);o.stop(t+.03)}catch{}}}
+function wrapIndex(v,n){return ((v%n)+n)%n}
+function circularPosition(offset,radius,step){const angle=offset*step;return {x:radius*Math.sin(angle),y:radius*(1-Math.cos(angle))}}
+function attachArc(){arcController?.destroy();arcController=null;const track=document.querySelector('#arcTrack');if(!track)return;const buttons=[...track.querySelectorAll('.arc-category')],n=buttons.length;let position=arcCategories.findIndex(c=>c.name===state.category);if(position<0)position=2;let target=position,frame=0,timer=0,drag=null,ignoreClick=false;const step=.115;
+function paint(){const radius=track.clientWidth*1.35;track.parentElement.style.setProperty('--ring-radius',radius+'px');buttons.forEach((el,i)=>{const offset=wrapIndex(i-position+n/2,n)-n/2;const p=circularPosition(offset,radius,step);el.style.transform=`translate(-50%,0) translate(${p.x}px,${p.y}px)`;el.style.opacity=Math.abs(offset)>2.2?'0':'1';el.style.zIndex=String(10-Math.round(Math.abs(offset)*2))})}
+function choose(){const selected=arcCategories[wrapIndex(Math.round(position),n)].name;if(state.category!==selected){state.category=selected;updateArcSelection(track);updateMenuGrid();selectionFeedback()}}
+function animate(){frame=0;if(!track.isConnected)return;const delta=target-position;position=Math.abs(delta)<.002?target:position+delta*.2;paint();choose();if(position!==target)frame=requestAnimationFrame(animate)}
+function move(v){target=v;if(matchMedia('(prefers-reduced-motion: reduce)').matches){position=target;paint();choose()}else if(!frame)frame=requestAnimationFrame(animate)}
+track.addEventListener('pointerdown',e=>{if(e.button!==0)return;unlockFeedback();cancelAnimationFrame(frame);frame=0;target=position;drag={x:e.clientX,y:e.clientY,start:position,moved:false,id:e.pointerId};ignoreClick=false});
+track.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x;if(!drag.moved&&Math.abs(e.clientY-drag.y)>Math.abs(dx)+8){drag=null;return}if(Math.abs(dx)>5){drag.moved=true;track.setPointerCapture?.(e.pointerId)}if(drag.moved){position=drag.start-dx/(track.clientWidth*1.35*step);target=position;paint();choose()}});
+function endDrag(e){if(!drag||e.pointerId!==drag.id)return;ignoreClick=drag.moved;drag=null;move(Math.round(position))}
+track.addEventListener('pointerup',endDrag);track.addEventListener('pointercancel',endDrag);track.addEventListener('click',e=>{if(ignoreClick){e.preventDefault();e.stopPropagation();ignoreClick=false}},{capture:true});
+track.addEventListener('wheel',e=>{e.preventDefault();unlockFeedback();move(target+Math.max(-.6,Math.min(.6,(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)/100)));clearTimeout(timer);timer=setTimeout(()=>move(Math.round(target)),130)},{passive:false});
+track.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();unlockFeedback();const index=e.key==='Home'?0:e.key==='End'?n-1:Math.round(target)+(e.key==='ArrowRight'?1:-1);move(index);buttons[wrapIndex(index,n)].focus({preventScroll:true})});
+const resize=()=>paint();window.addEventListener('resize',resize);paint();arcController={track,select(i){unlockFeedback();move(Math.round(position)+(wrapIndex(i-Math.round(position)+n/2,n)-n/2))},destroy(){cancelAnimationFrame(frame);clearTimeout(timer);window.removeEventListener('resize',resize)}}}
+function updateArcSelection(track){track.querySelectorAll('.arc-category').forEach(b=>{const active=b.dataset.category===state.category;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1})}
+function updateMenuGrid(){const grid=document.querySelector('#menuGrid');if(grid){const list=visibleItems().filter(p=>matchesCategory(p)&&p.name.toLowerCase().includes(state.query.toLowerCase()));grid.innerHTML=list.map(card).join('')||'<p class="no-results">Блюдо не найдено.</p>'}}
+function selectArcCategory(button){if(arcController?.track===button.closest('.arc-track'))arcController.select(Number(button.dataset.slot));else{state.category=button.dataset.category;render()}}
+const baseRender=render;render=function(){baseRender();attachPromo();attachArc();document.querySelectorAll('.cart-item img,.detail-photo').forEach(img=>{img.src=img.src.replace(/(plov|kazan|roast|shurpa|fatir)\.png$/,'$1-cutout.png')})};render();
+
+  </script>
+  <script>
+// One public projection for dishes, products and branch-specific availability.
+let cafeSettings=null,catalogBranches=[],catalogCategories=[],productCategories=[],catalogRequest=0,catalogNotice='';
+state.branch=new URLSearchParams(location.search).get('branch')||'';
+function updateCatalogCategories(){
+  const list=visibleItems(),categories=state.mode==='Продукты'?productCategories:catalogCategories;
+  const items=categories.map(c=>({name:c.name,imageUrl:list.find(d=>d.categoryId===c.id)?.imageUrl||''}));
+  const all={name:'Все',imageUrl:list[0]?.imageUrl||''};
+  if(state.mode!=='Продукты'&&items.length===2)arcCategories=[items[0],{name:'Говядина',image:'roast'},all,items[1],{name:'Баранина'}];
+  else arcCategories=[all,...items];
+  if(!arcCategories.some(c=>c.name===state.category))state.category='Все';
+}
+let deliveryAddress=localStorage.getItem('sof-delivery-address')||'';
+// Preview-only branch state. In production the backend/Yandex Maps supplies this result.
+const branchPreviewScenario=new URLSearchParams(location.search).get('branchScenario')||'address';
+const prototypeBranches=[
+  {id:'center',name:'Соф · Центр',address:'ул. Ленина, 12',distance:'1.2 км',nearest:true,x:49,y:43},
+  {id:'park',name:'Соф · Парковый',address:'Парковый проспект, 8',distance:'3.8 км',x:73,y:27},
+  {id:'south',name:'Соф · Южный',address:'Южная улица, 41',distance:'6.4 км',x:31,y:72}
+];
+function shortDeliveryAddress(value){
+  const cleaned=String(value||'').trim().replace(/^г\.?\s*[^,]+,\s*/i,'');
+  return cleaned.length>34?cleaned.slice(0,33).trim()+'…':cleaned;
+}
+function updateAddressHeader(){
+  const label=document.querySelector('#branchLabel');if(!label)return;
+  label.innerHTML=safe(deliveryAddress?shortDeliveryAddress(deliveryAddress):'Укажите адрес доставки')+' <span>⌄</span>';
+  label.title=deliveryAddress||'';
+}
+function applyCafeSettings(){
+  updateAddressHeader();
+  if(!cafeSettings)return;
+  const s=cafeSettings;
+  document.title=s.name+' — любимая еда рядом';
+  const headline=document.querySelector('.intro span');if(headline)headline.textContent=s.tagline||'Закажите в «'+s.name+'».';
+  if(state.page==='menu'){
+    const info=document.createElement('p');info.id='cafeContact';info.className='cafe-contact';
+    info.textContent=[s.name,s.address,s.hours,s.phone,s.deliveryNote].filter(Boolean).join(' · ');
+    document.querySelector('#view').append(info);
+    const note=document.querySelector('#view .subtle');if(note&&catalogNotice)note.textContent=catalogNotice+' Заказы и оплата не подключены.';
+  }
+}
+function prototypeBranchMap(selectedId='center',single=false){
+  const branches=single?prototypeBranches.filter(branch=>branch.id===selectedId):prototypeBranches;
+  return `<div class="branch-map" role="group" aria-label="Карта филиалов">
+    <span class="map-park"></span><span class="map-water"></span>
+    <i class="map-road road-one"></i><i class="map-road road-two"></i><i class="map-road road-three"></i><i class="map-road road-four"></i>
+    <span class="map-building building-one"></span><span class="map-building building-two"></span><span class="map-building building-three"></span><span class="map-building building-four"></span>
+    <span class="map-label label-one">ул. Ленина</span><span class="map-label label-two">Садовая ул.</span><span class="map-label label-three">Центральный парк</span>
+    ${branches.map(branch=>`<button type="button" class="branch-pin ${branch.id===selectedId?'active':''}" style="left:${branch.x}%;top:${branch.y}%" data-prototype-branch="${branch.id}" aria-label="${safe(branch.name)}"><span>${svg('pin')}</span><em>${safe(branch.name)}</em></button>`).join('')}
+  </div>`;
+}
+function renderManualBranchSelector(){
+  const box=document.querySelector('#branchOptions');
+  box.innerHTML=`<p class="branch-lead">Выберите ресторан, из которого хотите оформить заказ</p>
+  <div class="prototype-branch-list">${prototypeBranches.map(branch=>`<button type="button" class="prototype-branch-card ${branch.nearest?'nearest active':''}" data-prototype-branch="${branch.id}"><span class="prototype-branch-icon">${svg('pin')}</span><span><strong>${safe(branch.name)}</strong><small>${safe(branch.address)}</small></span><span class="branch-distance">${branch.nearest?'<b>Ближайший</b>':''}<em>${branch.distance}</em></span></button>`).join('')}</div>
+  ${prototypeBranchMap('center')}
+  <button type="button" class="primary branch-confirm" data-confirm-prototype-branch="center">Выбрать Соф · Центр</button>
+  <p class="address-prototype-note">Демонстрационные расстояния · реальные данные приходят с бэкенда</p>`;
+}
+function renderAutoBranchSelector(){
+  const box=document.querySelector('#branchOptions');
+  const branch=prototypeBranches[0];
+  box.innerHTML=`<section class="auto-branch-result"><span class="auto-branch-check">${svg('check')}</span><small>ФИЛИАЛ ОПРЕДЕЛЁН</small><h3>Ваш филиал:<br>${safe(branch.name)}</h3><p>Подобран автоматически<br>по вашему адресу</p></section>
+  <article class="auto-branch-card"><span>${svg('pin')}</span><div><strong>${safe(branch.address)}</strong><small>До филиала · ${branch.distance}</small></div><b>Ближайший</b></article>
+  ${prototypeBranchMap(branch.id,true)}
+  <button type="button" class="primary branch-confirm" data-close-prototype-branch>Продолжить с этим филиалом</button>
+  <p class="address-prototype-note">Зона доставки и филиал рассчитаны через Яндекс Карты</p>`;
+}
+function openBranchSelector(){
+  const dialog=document.querySelector('#branchDialog');
+  const title=dialog.querySelector('.sheet-head h2');
+  const kicker=dialog.querySelector('.address-kicker');
+  if(branchPreviewScenario==='manual'){
+    kicker.textContent='НЕСКОЛЬКО ФИЛИАЛОВ';title.textContent='Выбор филиала';renderManualBranchSelector();dialog.showModal();return;
+  }
+  if(branchPreviewScenario==='auto'){
+    kicker.textContent='ДОСТАВКА';title.textContent='Филиал для заказа';renderAutoBranchSelector();dialog.showModal();return;
+  }
+  kicker.textContent='ДОСТАВКА';title.textContent='Укажите адрес';
+  const box=document.querySelector('#branchOptions');
+  const value=safe(deliveryAddress);
+  box.innerHTML=`<label class="address-search">${svg('search')}<input id="addressSearch" type="search" autocomplete="street-address" placeholder="Введите улицу и дом" value="${value}" aria-label="Адрес доставки"></label>
+  <button type="button" class="address-map" id="addressMap" aria-label="Поставить точку на карте">
+    <span class="map-park"></span><span class="map-water"></span>
+    <i class="map-road road-one"></i><i class="map-road road-two"></i><i class="map-road road-three"></i><i class="map-road road-four"></i>
+    <span class="map-building building-one"></span><span class="map-building building-two"></span><span class="map-building building-three"></span><span class="map-building building-four"></span>
+    <span class="map-label label-one">ул. Ленина</span><span class="map-label label-two">Садовая ул.</span><span class="map-label label-three">Центральный парк</span>
+    <span class="map-pin" id="addressPin" style="left:62%;top:46%"><b>${svg('pin')}</b><em></em></span>
+  </button>
+  <div class="address-map-note"><span class="address-pulse"></span><p id="addressMapStatus">${deliveryAddress?'Адрес сохранён. Можно выбрать другую точку.':'Нажмите на карту, чтобы поставить точку вручную'}</p></div>
+  <button type="button" class="primary address-confirm" data-confirm-address>Подтвердить адрес</button>
+  <p class="address-prototype-note">Демонстрационная карта · геокодирование не подключено</p>`;
+  dialog.showModal();
+  requestAnimationFrame(()=>document.querySelector('#addressSearch')?.focus({preventScroll:true}));
+}
+const renderBeforeCatalog=render;
+render=function(){renderBeforeCatalog();applyCafeSettings();};
+function clearUnavailableCart(){
+  for(const id of Object.keys(state.cart)){
+    const item=allItems().find(d=>d.id===id&&d.available);
+    if(!item)delete state.cart[id];
+    else if(item.stock!=null&&qty(id)>item.stock)delete state.cart[id];
+  }
+  state.favorites=state.favorites.filter(id=>allItems().some(d=>d.id===id));persist();
+}
+async function refreshCatalog(force=false){
+  if(!force&&(document.hidden||document.activeElement?.matches('input,textarea')||document.querySelector('dialog[open]')))return;
+  const branch=state.branch,request=++catalogRequest;
+  try{
+    const response=await fetch('https://sof-cafe-preview-ky493msw5-mansoors-projects-093e8076.vercel.app/api/catalog'+(branch?'?branch='+encodeURIComponent(branch):''),{cache:'no-store'});
+    const data=await response.json();
+    if(request!==catalogRequest||branch!==state.branch)return;
+    if(!response.ok)throw new Error(data.error||'Каталог недоступен.');
+    if(!Array.isArray(data.dishes)||!Array.isArray(data.categories))throw new Error('Каталог недоступен.');
+    catalogCategories=data.categories;productCategories=data.productCategories||[];catalogBranches=data.branches||[];
+    const enrich=(items,categories)=>items.map(d=>({...d,category:categories.find(c=>c.id===d.categoryId)?.name||'Каталог',weight:d.unit?(d.weight||'за 1 '+d.unit):d.weight}));
+    dishes=enrich(data.dishes,catalogCategories);products=enrich(data.products||[],productCategories);
+    updateCatalogCategories();clearUnavailableCart();cafeSettings=data.settings;if(!paymentPreviewOverride&&Array.isArray(cafeSettings?.enabledPaymentMethods))enabledPaymentMethods=[...cafeSettings.enabledPaymentMethods];if(!courierTipsPreviewOverride)showCourierTips=cafeSettings?.showCourierTips===true;catalogNotice=data.notice||'';render();
+    return true;
+  }catch(error){
+    if(request!==catalogRequest||branch!==state.branch)return;
+    if(branch){dishes=[];products=[];cafeSettings=null;clearUnavailableCart();updateCatalogCategories();render();const label=document.querySelector('#branchLabel');if(label){label.textContent='Филиал недоступен';label.title='';}}
+    toast(error.message||'Не удалось обновить каталог.');return false;
+  }
+}
+document.addEventListener('click',event=>{
+  const branchChoice=event.target.closest('[data-prototype-branch]');
+  if(branchChoice){
+    const id=branchChoice.dataset.prototypeBranch;
+    const branch=prototypeBranches.find(item=>item.id===id);if(!branch)return;
+    document.querySelectorAll('[data-prototype-branch]').forEach(item=>item.classList.toggle('active',item.dataset.prototypeBranch===id));
+    const confirm=document.querySelector('[data-confirm-prototype-branch]');
+    if(confirm){confirm.dataset.confirmPrototypeBranch=id;confirm.textContent='Выбрать '+branch.name;}
+    return;
+  }
+  const confirmBranch=event.target.closest('[data-confirm-prototype-branch]');
+  if(confirmBranch){
+    const branch=prototypeBranches.find(item=>item.id===confirmBranch.dataset.confirmPrototypeBranch)||prototypeBranches[0];
+    document.querySelector('#branchDialog').close();toast('Выбран филиал: '+branch.name);return;
+  }
+  if(event.target.closest('[data-close-prototype-branch]')){
+    document.querySelector('#branchDialog').close();toast('Филиал подтверждён');return;
+  }
+  const map=event.target.closest('#addressMap');
+  if(map){
+    const rect=map.getBoundingClientRect();
+    const keyboard=event.detail===0;
+    const x=keyboard?62:Math.max(8,Math.min(92,(event.clientX-rect.left)/rect.width*100));
+    const y=keyboard?46:Math.max(12,Math.min(84,(event.clientY-rect.top)/rect.height*100));
+    const pin=document.querySelector('#addressPin');if(pin){pin.style.left=x+'%';pin.style.top=y+'%';pin.classList.remove('placed');requestAnimationFrame(()=>pin.classList.add('placed'));}
+    const field=document.querySelector('#addressSearch');if(field&&!field.value.trim())field.value='ул. Ленина, 12';
+    const status=document.querySelector('#addressMapStatus');if(status)status.textContent='Точка выбрана · уточните адрес в поле выше';
+    return;
+  }
+  const confirm=event.target.closest('[data-confirm-address]');if(!confirm)return;
+  const field=document.querySelector('#addressSearch');
+  const value=field?.value.trim()||'ул. Ленина, 12';
+  deliveryAddress=value;localStorage.setItem('sof-delivery-address',deliveryAddress);
+  updateAddressHeader();document.querySelector('#branchDialog').close();toast('Адрес доставки сохранён');
+});
+document.addEventListener('input',event=>{
+  if(event.target.id!=='addressSearch')return;
+  const status=document.querySelector('#addressMapStatus');if(status)status.textContent=event.target.value.trim()?'Адрес введён · подтвердите его кнопкой ниже':'Нажмите на карту, чтобы поставить точку вручную';
+});
+if(state.branch){dishes=[];render();}
+refreshCatalog();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshCatalog();});
+window.addEventListener('focus',()=>refreshCatalog());
+setInterval(()=>refreshCatalog(),60000);
+
+  </script>
+  <script crossorigin src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+  <script crossorigin src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+  <script crossorigin src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+  <script>
+const {useEffect,useState}=React;
+const html=htm.bind(React.createElement);
+
+function Switch({checked,onChange,label,detail,id}){
+  return html`<label className="demo-switch-row" htmlFor=${id}><span><strong>${label}</strong><small>${detail}</small></span><input id=${id} type="checkbox" checked=${checked} onChange=${e=>onChange(e.target.checked)}/><i aria-hidden="true"></i></label>`;
+}
+
+function DemoControls(){
+  const initial=window.sofDemo.getFlags();
+  const [open,setOpen]=useState(false);
+  const [flags,setFlags]=useState(initial);
+  const update=(key,value)=>setFlags(current=>({...current,[key]:value}));
+  useEffect(()=>window.sofDemo.setFlags(flags),[flags]);
+  const reset=()=>{const next={delivery:true,onlinePayment:true,sbp:true,languages:['ru','en','uz'],theme:'light',restaurantOpen:true,networkOnline:true};setFlags(next);window.sofDemo.resetCart()};
+  return html`<div className="demo-controls-root">
+    <button className="demo-fab" type="button" onClick=${()=>setOpen(true)} aria-label="Открыть настройки демо">⚙</button>
+    <button className=${'demo-scrim '+(open?'show':'')} type="button" onClick=${()=>setOpen(false)} aria-label="Закрыть настройки"></button>
+    <aside className=${'demo-drawer '+(open?'open':'')} aria-hidden=${!open}>
+      <div className="demo-drawer-head"><div><small>ПРОВЕРКА ФЛАГОВ</small><h2>Демо-настройки</h2></div><button type="button" onClick=${()=>setOpen(false)} aria-label="Закрыть">✕</button></div>
+      <section><h3>Функции ресторана</h3>
+        <${Switch} id="flag-delivery" checked=${flags.delivery} onChange=${v=>update('delivery',v)} label="Доставка" detail="Выключено — вкладки нет в DOM" />
+        <${Switch} id="flag-online" checked=${flags.onlinePayment} onChange=${v=>update('onlinePayment',v)} label="Онлайн-карта" detail="Убирает оплату картой" />
+        <${Switch} id="flag-sbp" checked=${flags.sbp} onChange=${v=>update('sbp',v)} label="СБП" detail="Убирает способ оплаты СБП" />
+        <${Switch} id="flag-languages" checked=${flags.languages.length>0} onChange=${v=>update('languages',v?['ru','en','uz']:[])} label="Перевод меню" detail="Пустой массив удаляет кнопку" />
+      </section>
+      <section><h3>Состояние</h3>
+        <${Switch} id="flag-open" checked=${flags.restaurantOpen} onChange=${v=>update('restaurantOpen',v)} label="Ресторан открыт" detail="Закрыто — заказ недоступен" />
+        <${Switch} id="flag-network" checked=${flags.networkOnline} onChange=${v=>update('networkOnline',v)} label="Есть интернет" detail="Офлайн блокирует оформление" />
+        <${Switch} id="flag-theme" checked=${flags.theme==='dark'} onChange=${v=>update('theme',v?'dark':'light')} label="Тёмная тема" detail="Переключается без перезагрузки" />
+      </section>
+      <div className="demo-proof">Перевод: <b>${flags.languages.length?'есть в DOM':'отсутствует в DOM'}</b><br/>Оплата: <b>${[flags.onlinePayment&&'карта',flags.sbp&&'СБП','на месте'].filter(Boolean).join(', ')}</b></div>
+      <button className="demo-reset" type="button" onClick=${reset}>Сбросить демо</button>
+    </aside>
+  </div>`;
+}
+
+ReactDOM.createRoot(document.getElementById('demoControls')).render(html`<${DemoControls}/>`);
+
+  </script>
+</body>
+</html>
