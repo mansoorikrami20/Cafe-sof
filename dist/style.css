@@ -262,6 +262,28 @@
 .address-dialog{padding:22px;border-radius:28px;background:#fffdfb;overflow:hidden}
 .address-dialog .sheet-head{margin-bottom:18px}
 .address-dialog .sheet-head h2{font-size:23px;font-weight:800;letter-spacing:-.8px}
+.address-dialog:has(.sof-address-list,.sof-address-form){overflow:auto;max-height:calc(100dvh - 24px)}
+.sof-address-list{display:grid;gap:8px}
+.sof-address-row{display:grid;grid-template-columns:minmax(0,1fr) 44px;border:1px solid #e8ded5;border-radius:16px;overflow:hidden}
+.sof-address-row.active{border-color:var(--accent,#ff7849)}
+.sof-address-row button,.sof-address-back{min-height:44px;background:transparent;color:inherit;border:0}
+.sof-address-row button:first-child{padding:10px 12px;text-align:left;overflow-wrap:anywhere}
+.sof-address-row button span{display:block;margin-top:3px}
+.sof-address-row button+button{border-left:1px solid #e8ded5}
+.sof-address-back{padding:0 6px}
+.sof-map-search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:8px}
+.sof-map-search .address-search{min-width:0}
+.sof-map-search input{min-width:0}
+.sof-map-search .primary{padding-inline:12px}
+.sof-map-stage{position:relative;isolation:isolate;border-radius:16px;overflow:hidden}
+.sof-map-canvas{height:clamp(180px,32dvh,300px)}
+.sof-map-pin{position:absolute;z-index:500;top:50%;left:50%;transform:translate(-50%,-100%);pointer-events:none;color:var(--accent,#ff7849);filter:drop-shadow(0 1px 2px #fff)}
+.sof-map-pin svg{display:block;width:34px;height:34px}
+.sof-map-status{margin:8px 0;min-height:2em}
+.sof-address-form,.sof-address-details{display:grid;gap:8px}
+.sof-address-details{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sof-address-form label{display:grid;gap:4px;min-width:0}
+.sof-address-form input,.sof-address-form textarea{box-sizing:border-box;width:100%;min-height:44px;padding:8px 10px;border:1px solid #e8ded5;border-radius:12px;font:inherit;font-size:16px;color:inherit;background:transparent}
 .address-kicker{display:block;color:var(--orange);font-size:8px;font-weight:800;letter-spacing:1.6px;margin-bottom:4px}
 .address-search{height:48px;display:flex;align-items:center;gap:10px;padding:0 14px;border:1px solid #eee4dc;border-radius:16px;background:#fff;color:#8f908b;box-shadow:0 7px 20px rgba(74,44,28,.055)}
 .address-search svg{width:18px;height:18px;flex:0 0 auto}

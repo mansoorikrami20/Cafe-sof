@@ -27,6 +27,38 @@ test('storefront reads shared catalog, renders edited names as text and disables
   h.run("change('plov',1)");assert.equal(h.run("qty('plov')"),0);
   h.run("change('kazan',1)");assert.equal(h.run('total()'),550);assert(h.document.querySelector('.cart-floating'));
 });
+test('SOF opens saved addresses first and edits the selected address without losing existing details',()=>{
+  const html=fs.readFileSync('dist/index.html','utf8');
+  const files=['dist/app.js','dist/catalog.js'].map(path=>fs.readFileSync(path,'utf8'));
+  const storage=new Map([['sof-delivery-address','Тестовая улица, 4']]);
+  function start(search=''){
+    const h=contextFor(html,async()=>({ok:true,json:async()=>structuredClone(initialMenu)}));
+    h.context.location.search=search;
+    h.context.localStorage={getItem:key=>storage.get(key)||null,setItem:(key,value)=>storage.set(key,value)};
+    h.context.FormData=class {
+      constructor(form){return Array.from(form.querySelectorAll('[name]'),field=>[field.name,field.value||'']);}
+    };
+    files.forEach(h.run);
+    h.document.querySelector('#branchButton').click();
+    return h;
+  }
+  const h=start();
+  assert.match(h.document.querySelector('#branchDialog h2').textContent,/Мои адреса/);
+  assert.match(h.document.querySelector('.sof-address-list').textContent,/Тестовая улица, 4/);
+  assert.equal(h.document.querySelector('.sof-map-canvas'),null);
+  h.document.querySelector('[data-sof-edit]').click();
+  const form=h.document.querySelector('.sof-address-form');
+  form.querySelector('[name=address]').value='Тестовая улица, 8';
+  form.querySelector('[name=apartment]').value='12';
+  form.onsubmit({preventDefault(){}});
+  assert.match(h.document.querySelector('#branchLabel').textContent,/Тестовая улица, 8/);
+  assert.equal(h.document.querySelector('[data-sof-address]').getAttribute('aria-pressed'),'true');
+  const reopened=start();
+  reopened.document.querySelector('[data-sof-edit]').click();
+  assert.equal(reopened.document.querySelector('[name=apartment]').value,'12');
+  assert.match(start('?branchScenario=manual').document.querySelector('#branchDialog h2').textContent,/Выбор филиала/);
+  assert.match(start('?branchScenario=auto').document.querySelector('#branchDialog h2').textContent,/Филиал для заказа/);
+});
 test('MOHTOB uses the complete SOF storefront application without duplicated feature logic',()=>{
   const h=contextFor(fs.readFileSync('dist/index.html','utf8'),async()=>({ok:true,json:async()=>structuredClone(initialMenu)}));
   h.context.location.search='?theme=mohtob&checkoutDemo=saved&tips=on&payments=card,sbp,cash';

@@ -10,6 +10,16 @@ function updateCatalogCategories(){
   if(!arcCategories.some(c=>c.name===state.category))state.category='Все';
 }
 let deliveryAddress=localStorage.getItem('sof-delivery-address')||'';
+const addressBookKey='sof-delivery-address-book';
+let addressBook={selected:'',items:[]};
+try{
+  const saved=JSON.parse(localStorage.getItem(addressBookKey));
+  if(Array.isArray(saved?.items))addressBook=saved;
+}catch{}
+if(!addressBook.items.length&&deliveryAddress){
+  addressBook={selected:'legacy',items:[{id:'legacy',label:'Дом',address:deliveryAddress}]};
+}
+let addressEditorCleanup=()=>{};
 // Preview-only branch state. In production the backend/Yandex Maps supplies this result.
 const branchPreviewScenario=new URLSearchParams(location.search).get('branchScenario')||'address';
 const prototypeBranches=[
@@ -77,23 +87,181 @@ function openBranchSelector(){
   if(branchPreviewScenario==='auto'){
     kicker.textContent='ДОСТАВКА';title.textContent='Филиал для заказа';renderAutoBranchSelector();dialog.showModal();return;
   }
-  kicker.textContent='ДОСТАВКА';title.textContent='Укажите адрес';
-  const box=document.querySelector('#branchOptions');
-  const value=safe(deliveryAddress);
-  box.innerHTML=`<label class="address-search">${svg('search')}<input id="addressSearch" type="search" autocomplete="street-address" placeholder="Введите улицу и дом" value="${value}" aria-label="Адрес доставки"></label>
-  <button type="button" class="address-map" id="addressMap" aria-label="Поставить точку на карте">
-    <span class="map-park"></span><span class="map-water"></span>
-    <i class="map-road road-one"></i><i class="map-road road-two"></i><i class="map-road road-three"></i><i class="map-road road-four"></i>
-    <span class="map-building building-one"></span><span class="map-building building-two"></span><span class="map-building building-three"></span><span class="map-building building-four"></span>
-    <span class="map-label label-one">ул. Ленина</span><span class="map-label label-two">Садовая ул.</span><span class="map-label label-three">Центральный парк</span>
-    <span class="map-pin" id="addressPin" style="left:62%;top:46%"><b>${svg('pin')}</b><em></em></span>
-  </button>
-  <div class="address-map-note"><span class="address-pulse"></span><p id="addressMapStatus">${deliveryAddress?'Адрес сохранён. Можно выбрать другую точку.':'Нажмите на карту, чтобы поставить точку вручную'}</p></div>
-  <button type="button" class="primary address-confirm" data-confirm-address>Подтвердить адрес</button>
-  <p class="address-prototype-note">Демонстрационная карта · геокодирование не подключено</p>`;
-  dialog.showModal();
-  requestAnimationFrame(()=>document.querySelector('#addressSearch')?.focus({preventScroll:true}));
+  renderAddressBook(dialog);
+  if(!dialog.open)dialog.showModal();
 }
+function renderAddressBook(dialog){
+  addressEditorCleanup();
+  dialog.querySelector('.address-kicker').textContent='ДОСТАВКА';
+  dialog.querySelector('.sheet-head h2').textContent='Мои адреса';
+  const box=document.querySelector('#branchOptions');
+  box.innerHTML=`<div class="sof-address-list">${addressBook.items.map((item,index)=>`<div class="sof-address-row ${item.id===addressBook.selected?'active':''}"><button type="button" data-sof-address="${index}" aria-pressed="${item.id===addressBook.selected}"><b>${safe(item.label)}</b><span>${safe(item.address)}</span></button><button type="button" data-sof-edit="${index}" aria-label="Изменить: ${safe(item.label)}">✎</button></div>`).join('')||'<p class="muted">Сохранённых адресов пока нет</p>'}</div>
+    <button class="primary address-confirm" type="button" data-sof-add>Выбрать другой адрес</button>`;
+  box.querySelectorAll('[data-sof-address]').forEach(button=>button.onclick=()=>{
+    const item=addressBook.items[Number(button.dataset.sofAddress)];
+    if(saveDeliveryAddress(item,addressBook.items))dialog.close();
+  });
+  box.querySelectorAll('[data-sof-edit]').forEach(button=>button.onclick=()=>{
+    showAddressEditor(dialog,addressBook.items[Number(button.dataset.sofEdit)]);
+  });
+  box.querySelector('[data-sof-add]').onclick=()=>showAddressEditor(dialog);
+}
+function saveDeliveryAddress(item,items){
+  const next={selected:item.id,items};
+  try{
+    localStorage.setItem(addressBookKey,JSON.stringify(next));
+  }catch{
+    toast('Не удалось сохранить адрес в браузере');
+    return false;
+  }
+  addressBook=next;
+  deliveryAddress=item.address;
+  try{localStorage.setItem('sof-delivery-address',deliveryAddress)}catch{}
+  render();
+  return true;
+}
+const activeDeliveryAddress=addressBook.items.find(item=>item.id===addressBook.selected);
+if(activeDeliveryAddress)deliveryAddress=activeDeliveryAddress.address;
+updateAddressHeader();
+
+let leafletLoading;
+let lastAddressLookup=0;
+function loadAddressMapLibrary(){
+  if(window.L)return Promise.resolve(window.L);
+  if(leafletLoading)return leafletLoading;
+  const origin='https://unpkg.com/leaflet@1.9.4/dist/';
+  leafletLoading=new Promise((resolve,reject)=>{
+    const styles=document.createElement('link');
+    styles.rel='stylesheet';
+    styles.href=origin+'leaflet.css';
+    const script=document.createElement('script');
+    script.src=origin+'leaflet.js';
+    script.integrity='sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';
+    script.crossOrigin='anonymous';
+    let remaining=2;
+    const loaded=()=>{if(--remaining===0)resolve(window.L)};
+    const failed=()=>{
+      script.remove();
+      styles.remove();
+      reject(new Error('Карта недоступна'));
+    };
+    script.onload=styles.onload=loaded;
+    script.onerror=styles.onerror=failed;
+    document.head.append(styles,script);
+  }).catch(error=>{leafletLoading=null;throw error});
+  return leafletLoading;
+}
+function showAddressEditor(dialog,item){
+  dialog.querySelector('.sheet-head h2').textContent=item?'Изменить адрес':'Новый адрес';
+  const box=document.querySelector('#branchOptions');
+  const details=[['apartment','Квартира'],['entrance','Подъезд'],['floor','Этаж'],['intercom','Домофон']];
+  box.innerHTML=`<button type="button" class="sof-address-back">‹ Мои адреса</button>
+    <form class="sof-map-search"><label class="address-search">${svg('search')}<input name="query" type="search" aria-label="Поиск по улице и дому" placeholder="Город, улица, дом"></label><button class="primary" type="submit">Найти</button></form>
+    <div class="sof-map-stage" hidden><div class="sof-map-canvas" aria-label="Карта адреса доставки"></div><span class="sof-map-pin" aria-hidden="true">${svg('pin')}</span></div>
+    <p class="muted sof-map-status" role="status">Загружаем карту…</p>
+    <form class="sof-address-form">
+      <label>Адрес<input name="address" required maxlength="200" autocomplete="street-address" value="${safe(item?.address||'')}"></label>
+      <label>Название<input name="label" maxlength="40" placeholder="Дом, работа…" value="${safe(item?.label||'')}"></label>
+      <div class="sof-address-details">${details.map(([key,label])=>`<label>${label}<input name="${key}" maxlength="24" value="${safe(item?.[key]||'')}"></label>`).join('')}</div>
+      <label>Комментарий курьеру<textarea name="comment" rows="2" maxlength="300">${safe(item?.comment||'')}</textarea></label>
+      <button type="submit" class="primary address-confirm">Сохранить адрес</button>
+    </form>`;
+  const stage=box.querySelector('.sof-map-stage');
+  const status=box.querySelector('.sof-map-status');
+  const search=box.querySelector('.sof-map-search');
+  const form=box.querySelector('.sof-address-form');
+  const street=form.querySelector('[name=address]');
+  let point=item?.point||null,map,request,timer,closed=false;
+  addressEditorCleanup=()=>{
+    closed=true;
+    clearTimeout(timer);
+    request?.abort();
+    map?.remove();
+    addressEditorCleanup=()=>{};
+  };
+  box.querySelector('.sof-address-back').onclick=()=>{
+    renderAddressBook(dialog);
+    box.querySelector('[data-sof-add]').focus();
+  };
+  street.addEventListener('input',()=>{
+    request?.abort();
+    clearTimeout(timer);
+    point=null;
+  });
+  const geocode=async(endpoint,params)=>{
+    const delay=1100-(Date.now()-lastAddressLookup);
+    if(delay>0){
+      clearTimeout(timer);
+      timer=setTimeout(()=>geocode(endpoint,params),delay);
+      return;
+    }
+    lastAddressLookup=Date.now();
+    request?.abort();
+    const current=new AbortController();
+    request=current;
+    status.textContent='Уточняем адрес…';
+    try{
+      const query=new URLSearchParams({format:'jsonv2','accept-language':'ru',...params});
+      const response=await fetch('https://nominatim.openstreetmap.org/'+endpoint+'?'+query,{signal:current.signal});
+      if(!response.ok)throw new Error();
+      const data=await response.json();
+      if(closed||current.signal.aborted)return;
+      const result=Array.isArray(data)?data[0]:data;
+      if(!result?.display_name){
+        status.textContent='Адрес не найден. Попробуйте другой запрос или введите адрес вручную.';
+        return;
+      }
+      point=[Number(result.lat),Number(result.lon)];
+      street.value=result.display_name.slice(0,200);
+      if(endpoint==='search')map?.setView(point,17);
+      status.textContent='Адрес найден. Проверьте улицу и номер дома.';
+    }catch{
+      if(!closed&&!current.signal.aborted)status.textContent='Поиск недоступен. Можно ввести адрес вручную.';
+    }
+  };
+  const reverse=()=>{
+    const center=map.getCenter();
+    point=null;
+    request?.abort();
+    clearTimeout(timer);
+    timer=setTimeout(()=>geocode('reverse',{lat:center.lat,lon:center.lng,zoom:'18'}),1100);
+  };
+  search.onsubmit=event=>{
+    event.preventDefault();
+    const query=search.querySelector('input').value.trim();
+    request?.abort();
+    clearTimeout(timer);
+    if(query)geocode('search',{q:query,limit:'1',countrycodes:'ru'});
+  };
+  form.onsubmit=event=>{
+    event.preventDefault();
+    const fields=Object.fromEntries(new FormData(form));
+    const address=fields.address.trim();
+    if(!address){street.focus();return;}
+    const entry={...fields,id:item?.id||crypto.randomUUID?.()||String(Date.now()),address,label:fields.label.trim()||'Адрес',point};
+    const items=item?addressBook.items.map(saved=>saved.id===item.id?entry:saved):[...addressBook.items,entry];
+    if(saveDeliveryAddress(entry,items)){
+      renderAddressBook(dialog);
+      box.querySelector('[aria-pressed=true]')?.focus();
+    }
+  };
+  loadAddressMapLibrary().then(leaflet=>{
+    if(closed)return;
+    stage.hidden=false;
+    map=leaflet.map(stage.querySelector('.sof-map-canvas'),{scrollWheelZoom:false}).setView(point||[55.75,37.62],point?17:11);
+    leaflet.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+      maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(map).on('tileerror',()=>{
+      status.textContent='Не удалось загрузить карту. Можно найти или ввести адрес вручную.';
+    });
+    map.on('dragend',reverse);
+    map.on('click',event=>{map.panTo(event.latlng,{animate:false});reverse()});
+    status.textContent='Нажмите на карту или переместите её под меткой.';
+  }).catch(()=>{
+    if(!closed)status.textContent='Карта недоступна. Можно найти или ввести адрес вручную.';
+  });
+}
+document.querySelector('#branchDialog')?.addEventListener('close',()=>addressEditorCleanup());
 const renderBeforeCatalog=render;
 render=function(){renderBeforeCatalog();applyCafeSettings();};
 function clearUnavailableCart(){
@@ -142,26 +310,6 @@ document.addEventListener('click',event=>{
   if(event.target.closest('[data-close-prototype-branch]')){
     document.querySelector('#branchDialog').close();toast('Филиал подтверждён');return;
   }
-  const map=event.target.closest('#addressMap');
-  if(map){
-    const rect=map.getBoundingClientRect();
-    const keyboard=event.detail===0;
-    const x=keyboard?62:Math.max(8,Math.min(92,(event.clientX-rect.left)/rect.width*100));
-    const y=keyboard?46:Math.max(12,Math.min(84,(event.clientY-rect.top)/rect.height*100));
-    const pin=document.querySelector('#addressPin');if(pin){pin.style.left=x+'%';pin.style.top=y+'%';pin.classList.remove('placed');requestAnimationFrame(()=>pin.classList.add('placed'));}
-    const field=document.querySelector('#addressSearch');if(field&&!field.value.trim())field.value='ул. Ленина, 12';
-    const status=document.querySelector('#addressMapStatus');if(status)status.textContent='Точка выбрана · уточните адрес в поле выше';
-    return;
-  }
-  const confirm=event.target.closest('[data-confirm-address]');if(!confirm)return;
-  const field=document.querySelector('#addressSearch');
-  const value=field?.value.trim()||'ул. Ленина, 12';
-  deliveryAddress=value;localStorage.setItem('sof-delivery-address',deliveryAddress);
-  updateAddressHeader();document.querySelector('#branchDialog').close();toast('Адрес доставки сохранён');
-});
-document.addEventListener('input',event=>{
-  if(event.target.id!=='addressSearch')return;
-  const status=document.querySelector('#addressMapStatus');if(status)status.textContent=event.target.value.trim()?'Адрес введён · подтвердите его кнопкой ниже':'Нажмите на карту, чтобы поставить точку вручную';
 });
 if(state.branch){dishes=[];render();}
 refreshCatalog();
